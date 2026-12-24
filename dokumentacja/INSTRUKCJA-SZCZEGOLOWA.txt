@@ -1,0 +1,190 @@
+WARCRAFT — KARTA BOHATERA
+
+URUCHOMIENIE
+Kliknij dwa razy index.html. Otworzy się strona w przeglądarce.
+Nie trzeba serwera, internetu, konta ani instalacji.
+Polecane: aktualny Microsoft Edge, Google Chrome lub Firefox.
+
+TESTY BEZ CLOUDFLARE
+Kliknij „TESTUJ LOKALNIE.cmd”. Wybierz:
+1 — aktualny kod zrodlowy; zapisz zmiany i odswiez przegladarke (Ctrl+F5).
+2 — najnowszy gotowy ZIP, dokladnie bez publikowania i rozpakowywania.
+Przegladarka otworzy sie automatycznie. Podglad dziala tylko na tym komputerze:
+kod: http://127.0.0.1:8788/ ; paczka: http://127.0.0.1:8789/ .
+Zostaw okno programu otwarte; zamkniecie okna lub Ctrl+C konczy podglad.
+Zapisy z tych dwoch adresow i z Cloudflare sa osobne. Mozesz przenosic kopie
+postaci Eksportem/Importem. Testy nie zmieniaja strony publicznej.
+Potrzebny jest Node.js 22+ (ten sam co do budowania paczek), bez innych instalacji.
+
+NOWE WYDANIA PODRĘCZNIKA
+Samo zastąpienie PDF-a nie aktualizuje reguł aplikacji.
+Zachowaj nowy PDF pod nową nazwą, wyeksportuj ważne postacie i zachowaj
+stary folder. Dla przyszłych aktualizacji przygotowano narzędzia w folderze
+„narzedzia-aktualizacji” (instrukcja README.md). Tworzą kopię roboczą,
+raport zmian PDF-ów i danych, kontrolują identyfikatory i wspierają testy.
+Gracz nie musi nic instalować ani uruchamiać tych narzędzi.
+Nowe zasady nadal wymagają sprawdzenia i akceptacji — nie wczytują się same.
+
+CLOUDFLARE PAGES — PUBLIKACJA I AKTUALIZACJE
+Do darmowego hostingu bez wlasnej domeny i bez wlaczonego komputera
+uzyj „ZBUDUJ CLOUDFLARE PAGES.cmd”. Gotowy ZIP jest w podfolderze
+Cloudflare-Pages. Wgrywaj tylko WARCRAFT-PAGES.zip, nie caly projekt.
+Najnowsza gotowa paczka: Cloudflare-Pages\v3.0\WARCRAFT-PAGES.zip.
+Kolejne foldery nazywaja sie v4.0, v5.0 itd. W kazdym zostaja tylko ZIP
+i male metadane. Publikuj ZIP przez New deployment w tym samym projekcie.
+Instrukcja publikacji i aktualizacji: narzedzia-pages\INSTRUKCJA.md.
+Karty nadal zapisuja sie w przegladarkach; po zmianie adresu uzyj Eksport/Import.
+Paczka Pages nie zawiera oryginalnego PDF-a ani narzedzi serwera.
+
+Drugi komputer, serwer Node i tunel cloudflared nie sa potrzebne do Pages.
+Node.js na tym komputerze pozostaje potrzebny do budowania nowych paczek.
+
+ZASOBY POSTACI
+Nowa postac zaczyna z pelnym Zyciem, Energia/Gniewem i Kondycja.
+Awans dodaje do wartosci biezacych tylko przyrost odpowiedniego maksimum,
+bez usuwania wczesniejszych obrazen i zuzycia. Nie odnawia starych kart przy
+ich otwieraniu ani imporcie. „Dodaj zasob” tworzy wlasny licznik z nazwa,
+maksimum i wartoscia biezaca. Liczby mozna zmieniac na karcie, nazwe przez
+„Edytuj”; „Usun” usuwa licznik po potwierdzeniu. Wlasne liczniki zapisuja
+sie i eksportuja z postacia, ale nie sa automatycznie zwiazane ze zdolnosciami.
+
+ZAPIS
+Postacie zapisują się w pamięci przeglądarki, jeśli przeglądarka na to pozwala.
+Zmiany zapisują się automatycznie, nie trzeba naciskać przycisku.
+Komunikat obok eksportu i importu potwierdza zapis albo ostrzega o błędzie.
+Po ponownym uruchomieniu w tej samej przeglądarce postacie są na liście.
+Do zwykłego zapisywania i otwierania nie potrzebujesz importu ani eksportu.
+Eksport i import to opcjonalna kopia bezpieczeństwa lub przenoszenie postaci.
+Każdy eksport obejmuje aktualnie wybraną postać, a import dodaje nową kopię.
+Tryb prywatny lub czyszczenie danych może usunąć zapis przeglądarki.
+
+ZASADY
+To lokalny pomocnik, nie pełny silnik wszystkich wyjątków z 573 stron zasad.
+Cechy i stałe rangi umiejętności z rasy, podrasy i klasy liczą się automatycznie.
+Bonusy wybranych ścieżek, Loa, metamorfoz i efekty warunkowe wpisujesz ręcznie.
+Możesz wybrać podrasę / pochodzenie, jeśli podręcznik przewiduje taki wybór.
+Rozmiar ustawia się po zmianie rasy lub podrasy, lecz można go ręcznie zmienić.
+Opis Nieumarłych nie podaje rozmiaru: domyślnie średni, do ustalenia z MG.
+BUM liczy się automatycznie z Cech według tabeli na stronie 518.
+Możesz go nadpisać ręcznie. W zakładce Zdolności pokazujemy BUM, premię SM
+i łączne UM. Przyjęty przelicznik Sztuki Magicznej to +10 UM za rangę.
+Korekty MG są osobno; dawne niezerowe bonusy SM zachowujemy jako sumę,
+a ich różnicę ponad automatyczne rangi zapisujemy jako korektę.
+
+PORTFEL I SKLEP
+Wybór postaci i przyciski Powiel, Usuń postać oraz Nowa postać są na górze.
+W Ekwipunku i pieniądzach widać trzy rodzaje monet. Użyj „Modyfikuj ilość
+pieniędzy”, aby ustawić saldo, dodać lub odjąć monety. Przelicznik:
+1 złota = 100 srebrnych; 1 srebrna = 100 miedzianych.
+Dawne pieniądze z notatek trzeba jednorazowo wpisać do portfela ręcznie.
+„Kup standardowe przedmioty” otwiera listę Suplementu Przedmiotów.
+Cena bazowa jest edytowalna, a cenę możesz zmienić procentowo i kwotowo.
+Najpierw stosujemy procent, potem kwotę; cenę sztuki zaokrąglamy w dół
+do miedzianej monety. Zakup płaci z portfela i dodaje przedmiot do bagażu
+z łączną wagą. Brak monet blokuje zakup. Przedmiot nie zakłada się sam.
+Usunięcie z bagażu nie jest sprzedażą — nie zwraca pieniędzy.
+Zakupy zdolności i wymagania weryfikuj z Mistrzem Gry.
+Szczegółowa instrukcja znajduje się w zakładce „Jak korzystać”.
+
+PODRĘCZNIK
+Zakładka „Podręcznik” zawiera tekst z wyszukiwaniem, bez rozdziału
+„Zasady podstawowe” ze strony 3. Numeracja pozostałych stron odpowiada PDF-owi.
+Tekst wydobyto automatycznie: układ tabel i ułamki sprawdzaj w PDF-ie.
+Przyciski do oryginału otwierają PDF z folderu nadrzędnego.
+Nie przenoś samego pliku index.html — potrzebuje pozostałych plików aplikacji.
+Do innego komputera przenieś cały folder oraz PDF i zaimportuj postacie.
+
+PRYWATNOŚĆ
+Strona nie wysyła danych do internetu i nie używa zewnętrznych usług.
+Nie publikuj aplikacji zawierającej tekst podręcznika bez odpowiednich uprawnień.
+Oryginalny podręcznik i inne Twoje pliki nie zostały zmienione.
+
+PANCERZ I OBRAŻENIA
+Wpisz elementy na głowę, tułów, ręce i nogi. Wybierz rodzaj zbroi i rzadkość.
+Dodano także Talizman, Pelerynę i Inne. Mają te same pola i bonusy.
+Ich bazowy Pancerz to 0, bo tabela nie podaje wartości dla tych miejsc.
+Ochronę wpisz jako dodatkowy Pancerz lub bonus Odporności na Magię.
+Pancerz liczy się według tabeli na str. 487. Relikt = Relikwia z tabeli.
+Bonusy Cech z założonych elementów zliczają się automatycznie.
+„Brak elementu” wyłącza pancerz i bonusy tego elementu.
+Efekty dodatkowe wpisane tekstowo są notatką, nie wykonują się automatycznie.
+Dokładny Pancerz jest widoczny po prawej. Do redukcji liczy się w dół jego sumę.
+Pozostałe wyniki obliczeń również zaokrąglamy w dół.
+Stara ręczna wartość Pancerza pozostaje jako „Dodatkowy Pancerz”.
+Wyzeruj ją, jeśli zamiast niej dodajesz te same elementy zbroi.
+„Przyjmij Obrażenia” pozwala wpisać fizyczne, magiczne, przebijające i prawdziwe.
+Kolejność jak powyżej; jedno trafienie na każde pole.
+Najpierw schodzi bieżąca Osłona. Potem obrażenia fizyczne redukuje Pancerz,
+magiczne redukuje suma Pancerza i Odporności na Magię, przebijające sama
+Odporność na Magię, a prawdziwe omijają obie redukcje.
+Życie może spaść poniżej zera. Wyjątki zdolności uwzględnij ręcznie.
+
+PODGLĄD I BRONIE
+„Twoja Karta” jest widoczna w Podsumowaniu i nie jest zwijalna.
+Zwijane jest lewe menu; użyj przycisku „Rozwiń menu” u góry strony.
+Zbroje i przedmioty w dłoniach są zwinięte; nazwa pozostaje na nagłówku.
+Najedź na nagłówek (lub użyj Tab), aby zobaczyć pełny podgląd przedmiotu.
+Pierwsza dłoń obsługuje broń dwuręczną; wtedy druga jest nieaktywna.
+Jej dane nie znikają, ale bonusy nie działają do zwolnienia dłoni.
+Atak podstawowy, strzał i obrażenia są liczone z aktywnego wyposażenia.
+Warunkowe efekty broni i wymagania zdolności sprawdzaj z MG.
+
+ROZWINIĘCIE CECHY
+Przycisk + kupuje rozwinięcie: +5, +10, +15, +20. Koszty: 1, 2, 3, 4 PU.
+Przycisk − cofa ostatni poziom rozwinięcia Cechy i zwraca jego koszt.
+Zakup przy zbyt małej puli PU jest blokowany, z komunikatem o braku punktów.
+Ścieżkę wybierasz z listy zależnej od klasy. Jej bonusy nadal wpisujesz ręcznie.
+
+ZAKŁADKI KARTY
+Podsumowanie: tożsamość, Twoja Karta, zasoby, obrażenia i rozwój postaci.
+Umiejętności: Cechy, modyfikatory, podstawowe, bitewne i zaawansowane.
+Ekwipunek: Obciążenie, pancerz, talizman, peleryna, inne i dłonie.
+
+DEFINICJE
+ZDOLNOŚCI
+Nowa czwarta zakładka „Zdolności” zawiera katalog Ksiąg klasowych.
+Nazwy pokazują pełny opis po sekundzie najechania. Możesz filtrować po
+typie, czasie rzucania, Księdze i Kręgu, wyszukiwać tekst i oglądać posiadane.
+Zakupy: Krąg I = 1 PU, II = 2 PU, III = koszt podany w podręczniku.
+Przycisk „Cofnij” zwraca koszt. Zakupy są zapisywane automatycznie.
+Darmowe zdolności z rozpoznanymi wymaganiami przyznają się automatycznie.
+Warunki fabularne i wybory wzajemnie wykluczające wymagają potwierdzenia MG.
+Jednoznaczne Księgi rasowe i uprawnienia ścieżek są uwzględnione.
+Wybrany talent, zadanie lub konkretny dodatkowy Krąg potwierdź w panelu
+uprawnień. III Krąg nie jest odblokowywany wyłącznie przez samą klasę.
+PU ograniczone do konkretnej Księgi nadal rozliczaj ręcznie.
+Przenosząc dawny ręczny zakup do katalogu, odejmij koszt z ręcznych wydatków.
+Zakup nie automatyzuje rzucania zaklęć ani wszystkich efektów pasywnych.
+Tabele receptur zaawansowanych Ksiąg pozostają w Podręczniku — katalog
+nie zastępuje ich pełnych tabel składników i przepisów.
+
+DEFINICJE CECH I UMIEJĘTNOŚCI
+Sekcja Cech nazywa się teraz „Cechy”. Najedź na nazwę Cechy lub umiejętności
+i zatrzymaj kursor na sekundę: pojawi się definicja i bonusy kolejnych rang.
+Przycisk Tab daje podgląd klawiaturą; Escape zamyka okienko.
+Odnośniki przy nazwach umiejętności zostały usunięte.
+
+DODAJ EKWIPUNEK
+W zakładce Ekwipunek kliknij „Dodaj ekwipunek”. Podaj nazwę, efekt tekstowy
+i obciążenie oraz typ: Broń albo Wyposażenie. Wypełnij odpowiednie pola.
+Waga z listy dodaje się automatycznie do „Pozostałego obciążenia”.
+Nie wpisuj tej samej wagi dwa razy. Wpisy można edytować i usuwać.
+Lista to bagaż: nie zakłada przedmiotu ani nie włącza jego bonusów.
+Aktywne wyposażenie nadal opisuj w slotach pancerza i dłoni.
+Talizman, Peleryna i Inne nie mają wyboru rodzaju pancerza.
+Ich aktywność zmieniasz polem „Założony przedmiot”.
+
+UMIEJĘTNOŚCI I PU
+Rangi z rasy, podrasy i klasy są darmowe. Powtórzenia zwracają PU.
+Podstawowe: 1 PU/rangę, rangi 3/4/5 wymagają poziomu postaci 8/12/16.
+Możesz płacić zwykłymi PU lub PU wyłącznie podstawowymi — osobne przyciski.
+Bitewne: kolejne koszty 1/2/3 PU; trzecia ranga wymaga poziomu 8.
+Zaawansowane: 2 PU/rangę; trzecia ranga wymaga poziomu 5.
+Przycisk minus cofa ostatni zakup i zwraca właściwą pulę, nie usuwa rang darmowych.
+Punkty klasowe wyłącznie podstawowe oraz zwroty naliczają się automatycznie.
+Nie wpisuj zakupów z przycisków ponownie jako ręcznych wydatków.
+Po zmianie rasy lub klasy zachowujemy zakupy, ale przeliczamy aktywne rangi i koszt.
+Sprawdź wtedy dostępne PU. Punkty ograniczone do ksiąg lub umiejętności dowolnego
+typu (np. 2 PU Kolcobestii) nadal rozliczaj ręcznie — nie są zwykłą pulą ogólną.
+Starsze postacie zachowują wydatki i rangi MBB/MBS; przy Cechach zobaczysz
+wyjaśnienie automatycznej migracji korekt rasowych i pul PU.

@@ -1,0 +1,1893 @@
+{
+  "note": "Nie łączymy median między seriami: zmieniło się tło obciążenia/częstotliwość CPU. Porównania A/B i zakresy korzyści podano osobno dla każdej serii.",
+  "summary": {
+    "startup": {
+      "series": [
+        {
+          "beforeMs": 280.90000000037253,
+          "afterMs": 269.70000000018626,
+          "speedup": 1.0415276232857935,
+          "timeReductionPercent": 3.9871840513248213
+        },
+        {
+          "beforeMs": 318.70000000018626,
+          "afterMs": 313.19999999925494,
+          "speedup": 1.0175606641154036,
+          "timeReductionPercent": 1.7257609039623811
+        }
+      ]
+    },
+    "calculate": {
+      "series": [
+        {
+          "beforeMs": 133.32499999995343,
+          "afterMs": 105.64999999990687,
+          "speedup": 1.2619498343594033,
+          "timeReductionPercent": 20.75754734675135
+        },
+        {
+          "beforeMs": 222.22500000009313,
+          "afterMs": 171.89999999990687,
+          "speedup": 1.292757417104209,
+          "timeReductionPercent": 22.64596692548776
+        }
+      ]
+    },
+    "abilityState": {
+      "series": [
+        {
+          "beforeMs": 8.5,
+          "afterMs": 6.774999999906868,
+          "speedup": 1.2546125461427078,
+          "timeReductionPercent": 20.294117648154497
+        },
+        {
+          "beforeMs": 15.475000000093132,
+          "afterMs": 12.300000000046566,
+          "speedup": 1.2581300813036216,
+          "timeReductionPercent": 20.516962843473074
+        }
+      ]
+    },
+    "inventory500": {
+      "series": [
+        {
+          "beforeMs": 5.019999999925494,
+          "afterMs": 2.040000000037253,
+          "speedup": 2.4607843136440306,
+          "timeReductionPercent": 59.36254979945159
+        },
+        {
+          "beforeMs": 8.259999999962748,
+          "afterMs": 3.219999999925494,
+          "speedup": 2.5652173913521343,
+          "timeReductionPercent": 61.01694915326856
+        }
+      ]
+    },
+    "profiles98": {
+      "series": [
+        {
+          "beforeMs": 164.30000000074506,
+          "afterMs": 119.40000000037253,
+          "speedup": 1.376046901174476,
+          "timeReductionPercent": 27.32805842980458
+        },
+        {
+          "beforeMs": 254.69999999925494,
+          "afterMs": 196.5,
+          "speedup": 1.2961832061030787,
+          "timeReductionPercent": 22.850412249479856
+        }
+      ]
+    },
+    "perks": {
+      "series": [
+        {
+          "beforeMs": 0.21100000000558794,
+          "afterMs": 0.031000000005587936,
+          "speedup": 6.806451611856578,
+          "timeReductionPercent": 85.3080568697787
+        },
+        {
+          "beforeMs": 0.41200000000186265,
+          "afterMs": 0.07100000000558794,
+          "speedup": 5.802816900977984,
+          "timeReductionPercent": 82.76699028998375
+        }
+      ]
+    },
+    "uiEdit": {
+      "series": [
+        {
+          "beforeMs": 145.0250000001397,
+          "afterMs": 62.875,
+          "speedup": 2.3065606361851243,
+          "timeReductionPercent": 56.645405964530646
+        },
+        {
+          "beforeMs": 192.04999999981374,
+          "afterMs": 100.32500000018626,
+          "speedup": 1.9142785945622445,
+          "timeReductionPercent": 47.76099973950348
+        }
+      ]
+    }
+  },
+  "series": [
+    {
+      "date": "2026-10-24T11:06:50.030Z",
+      "environment": {
+        "node": "v26.12.0",
+        "os": "Windows_NT 10.0.26200",
+        "cpu": "AMD Ryzen 7 7840HS with Radeon 780M Graphics",
+        "logicalCpus": 16,
+        "chromium": "156.0.8078.4"
+      },
+      "baseline": {
+        "scope": "Stan przed pierwszą partią review, nie przed implementacją ścieżek; złożony z kopii etapów i jawnej rekonstrukcji drobnych usunięć.",
+        "provenance": {
+          "assets/ekwipunek.js": {
+            "kind": "archive",
+            "file": ".tmp/review-ekwipunku-przed/ekwipunek.js"
+          },
+          "assets/bagaz.js": {
+            "kind": "archive",
+            "file": ".tmp/review-ekwipunku-przed/bagaz.js"
+          },
+          "assets/handel.js": {
+            "kind": "archive",
+            "file": ".tmp/review-ekwipunku-przed/handel.js"
+          },
+          "assets/zdolnosci.js": {
+            "kind": "reconstructed",
+            "file": ".tmp/review-ekwipunku-przed/zdolnosci.js"
+          },
+          "assets/druid.js": {
+            "kind": "reconstructed",
+            "file": ".tmp/review-ekwipunku-przed/druid.js"
+          },
+          "assets/rycerz.js": {
+            "kind": "archive",
+            "file": ".tmp/review-sciezek-przed/rycerz.js"
+          },
+          "assets/gladiator.js": {
+            "kind": "archive",
+            "file": ".tmp/review-sciezek-przed/gladiator.js"
+          },
+          "assets/berserker.js": {
+            "kind": "archive",
+            "file": ".tmp/review-sciezek-przed/berserker.js"
+          },
+          "assets/bronie.js": {
+            "kind": "archive",
+            "file": ".tmp/review-sciezek-przed/bronie.js"
+          },
+          "assets/mechanika-sciezek.js": {
+            "kind": "archive",
+            "file": ".tmp/review-sciezek-przed/mechanika-sciezek.js"
+          },
+          "assets/efekty-zdolnosci.js": {
+            "kind": "archive",
+            "file": ".tmp/review-sciezek-przed/efekty-zdolnosci.js"
+          },
+          "assets/pule-ksiag.js": {
+            "kind": "archive",
+            "file": ".tmp/review-pule-przed/pule-ksiag.js"
+          },
+          "assets/talenty.js": {
+            "kind": "archive",
+            "file": ".tmp/review-pule-przed/talenty.js"
+          },
+          "assets/limity-dzienne.js": {
+            "kind": "archive",
+            "file": ".tmp/review-pule-przed/limity-dzienne.js"
+          },
+          "assets/towarzysze.js": {
+            "kind": "archive",
+            "file": ".tmp/review-towarzysze-przed/towarzysze.js"
+          },
+          "assets/rasy.js": {
+            "kind": "reconstructed"
+          },
+          "assets/czarnoksieznik.js": {
+            "kind": "reconstructed"
+          },
+          "assets/kaplan-mnich-ksiegi.js": {
+            "kind": "reconstructed"
+          },
+          "assets/czarnoksieznik-decyzje.js": {
+            "kind": "reconstructed"
+          },
+          "assets/kleryk-kuzni.js": {
+            "kind": "reconstructed"
+          },
+          "assets/panteon-konstelar.js": {
+            "kind": "reconstructed"
+          },
+          "assets/rasy-zgloszenia.js": {
+            "kind": "reconstructed"
+          },
+          "assets/wojownik-zdolnosci.js": {
+            "kind": "reconstructed"
+          },
+          "assets/uplyw-czasu.js": {
+            "kind": "reconstructed"
+          },
+          "index.html": {
+            "kind": "reconstructed"
+          },
+          "assets/wojownik-sciezki-wspolne.js": {
+            "kind": "added"
+          }
+        }
+      },
+      "size": {
+        "loadedJS": {
+          "before": {
+            "files": 75,
+            "bytes": 6798476,
+            "lines": 21538,
+            "gzipBytes": 1792869
+          },
+          "after": {
+            "files": 76,
+            "bytes": 6800307,
+            "lines": 21764,
+            "gzipBytes": 1794327
+          }
+        },
+        "logicJS": {
+          "before": {
+            "files": 66,
+            "bytes": 1175525,
+            "lines": 6734,
+            "gzipBytes": 401270
+          },
+          "after": {
+            "files": 67,
+            "bytes": 1177356,
+            "lines": 6960,
+            "gzipBytes": 402728
+          }
+        },
+        "entryAndAssets": {
+          "before": {
+            "files": 91,
+            "bytes": 7132972,
+            "lines": 23025,
+            "gzipBytes": 2044459
+          },
+          "after": {
+            "files": 92,
+            "bytes": 7134863,
+            "lines": 23252,
+            "gzipBytes": 2045928
+          }
+        },
+        "changed": {
+          "before": {
+            "files": 25,
+            "bytes": 436089,
+            "lines": 2868,
+            "gzipBytes": 152609
+          },
+          "after": {
+            "files": 26,
+            "bytes": 437980,
+            "lines": 3095,
+            "gzipBytes": 154078
+          }
+        },
+        "files": [
+          {
+            "name": "assets/bagaz.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 8556,
+              "lines": 80,
+              "gzipBytes": 3349
+            },
+            "after": {
+              "files": 1,
+              "bytes": 8543,
+              "lines": 80,
+              "gzipBytes": 3341
+            },
+            "beforeHash": "b0f2e76908211fb11371f10ae9881bfaa0e96ce29142a434bd99727e447ac05b",
+            "afterHash": "09ed2fbf1c97c6b6215ed7c94c25dbc10c414c29e12696a8d34ca4521162acea"
+          },
+          {
+            "name": "assets/berserker.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 9083,
+              "lines": 48,
+              "gzipBytes": 3475
+            },
+            "after": {
+              "files": 1,
+              "bytes": 8648,
+              "lines": 88,
+              "gzipBytes": 3465
+            },
+            "beforeHash": "2801c829ca99c519daab426e3898c427b6a4ae4589105ecdce4a024eb41f0042",
+            "afterHash": "c5776c76918d57321935ba9acd92b2021840c8fc07e9bf42f87cdeee6593f58d"
+          },
+          {
+            "name": "assets/bronie.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 11195,
+              "lines": 94,
+              "gzipBytes": 3930
+            },
+            "after": {
+              "files": 1,
+              "bytes": 11055,
+              "lines": 96,
+              "gzipBytes": 3909
+            },
+            "beforeHash": "9d97edcdaa968821c3be2e1cbb6f8aabe7b649ac43fec507adc3223a44ccd20c",
+            "afterHash": "ccda6bb885f06c46d2d5be6c8c4e090ada4d2238422746caf50888e55d8ef0b9"
+          },
+          {
+            "name": "assets/czarnoksieznik-decyzje.js",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 42077,
+              "lines": 474,
+              "gzipBytes": 12805
+            },
+            "after": {
+              "files": 1,
+              "bytes": 41949,
+              "lines": 472,
+              "gzipBytes": 12782
+            },
+            "beforeHash": "1f76e110d358aa729b1542f9283f19d19cb8d987573cd3f6a85a2df1dcedbf42",
+            "afterHash": "79d54f273f87610f1a639a64397c35311b0ba68993fb8f654a3884f700aec22f"
+          },
+          {
+            "name": "assets/czarnoksieznik.js",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 9731,
+              "lines": 64,
+              "gzipBytes": 3908
+            },
+            "after": {
+              "files": 1,
+              "bytes": 9706,
+              "lines": 64,
+              "gzipBytes": 3900
+            },
+            "beforeHash": "83a1b194f2eee3e2b9a9d8e24e23faa47dce27f8de7c0117c469c96a0d110e55",
+            "afterHash": "b3d8970c70ecb2264516651abddd852c6caf79095124a705b942e7a931600803"
+          },
+          {
+            "name": "assets/druid.js",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 19644,
+              "lines": 118,
+              "gzipBytes": 6911
+            },
+            "after": {
+              "files": 1,
+              "bytes": 19615,
+              "lines": 117,
+              "gzipBytes": 6906
+            },
+            "beforeHash": "4f105b07a035473e5197d5a7fd59373d5e96b17c6ae905d9812f8ac68c7fe608",
+            "afterHash": "f56dbc7bd7ab14babdedc9178c5dbad3d8bec128a5f9a234879255d84215e917"
+          },
+          {
+            "name": "assets/efekty-zdolnosci.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 27146,
+              "lines": 182,
+              "gzipBytes": 9277
+            },
+            "after": {
+              "files": 1,
+              "bytes": 26946,
+              "lines": 184,
+              "gzipBytes": 9311
+            },
+            "beforeHash": "dcfa128933a90e502547e190830f79df4f3ed0f0ef8dc587a1d68cc9d36220ee",
+            "afterHash": "093f29d7a477fb62161a6b7d19d0cb1bfcc4cccd135e6e7dce8327acf892b8e3"
+          },
+          {
+            "name": "assets/ekwipunek.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 5408,
+              "lines": 55,
+              "gzipBytes": 2184
+            },
+            "after": {
+              "files": 1,
+              "bytes": 5529,
+              "lines": 56,
+              "gzipBytes": 2197
+            },
+            "beforeHash": "c7b5dc260222780dad77af37e5fe96a679d36b477c49e3a5a80e6d9d1c1d069a",
+            "afterHash": "f66d0b9a677036ec1077f73069d0c2db9bdeb612719967d59735d635144637ab"
+          },
+          {
+            "name": "assets/gladiator.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 7594,
+              "lines": 56,
+              "gzipBytes": 2926
+            },
+            "after": {
+              "files": 1,
+              "bytes": 7150,
+              "lines": 58,
+              "gzipBytes": 2802
+            },
+            "beforeHash": "f10f5cd7d5388f296a72f0ab743e3b05c6df430ae0a790dec54de53d6f9fb884",
+            "afterHash": "a077559ecae7ecb0a9db7497218a52e761ebd27abc59c47306493e834539d51d"
+          },
+          {
+            "name": "assets/handel.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 16487,
+              "lines": 78,
+              "gzipBytes": 5811
+            },
+            "after": {
+              "files": 1,
+              "bytes": 16544,
+              "lines": 89,
+              "gzipBytes": 5829
+            },
+            "beforeHash": "8858d6717f01a69ebd43ddacaad238ca741061854f005ae95813165f34c36602",
+            "afterHash": "0bc13cb794421b4e3c4cab4ed6f2e04a94d4419b6416ffdb8e33a7ecba655206"
+          },
+          {
+            "name": "assets/kaplan-mnich-ksiegi.js",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 6656,
+              "lines": 42,
+              "gzipBytes": 2726
+            },
+            "after": {
+              "files": 1,
+              "bytes": 6631,
+              "lines": 42,
+              "gzipBytes": 2716
+            },
+            "beforeHash": "3b860a3352020732d2e28779ffac4f9dfb28987a22724fae4d8ea7793502a525",
+            "afterHash": "762541d8626d0051660c4a1b43d8d5d2d07746da5eb89de78afe4a0e0901bd8b"
+          },
+          {
+            "name": "assets/kleryk-kuzni.js",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 14023,
+              "lines": 71,
+              "gzipBytes": 5235
+            },
+            "after": {
+              "files": 1,
+              "bytes": 14014,
+              "lines": 71,
+              "gzipBytes": 5229
+            },
+            "beforeHash": "016f68cfebff2ec7fa86be3060a1a7a0a3912cf69b68acf16365ea7073b857dc",
+            "afterHash": "52212b2e88a1b097b77344ef30b7655c028fe79917299c4b61964351dd42f587"
+          },
+          {
+            "name": "assets/limity-dzienne.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 2918,
+              "lines": 21,
+              "gzipBytes": 1561
+            },
+            "after": {
+              "files": 1,
+              "bytes": 2877,
+              "lines": 32,
+              "gzipBytes": 1534
+            },
+            "beforeHash": "00c8882d798d65031ee39ae88a7a572829462daa6ee939919642f44b80e45f86",
+            "afterHash": "6f9d010fe78937d6a872bc6681adc457309c17029f49d38620827dc4e85b2aad"
+          },
+          {
+            "name": "assets/mechanika-sciezek.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 12090,
+              "lines": 126,
+              "gzipBytes": 4927
+            },
+            "after": {
+              "files": 1,
+              "bytes": 12433,
+              "lines": 139,
+              "gzipBytes": 5034
+            },
+            "beforeHash": "0ef41c98bfdf41265efa3e2e9b6cf9449c63b5654e2afa1f2620f3b681a703f1",
+            "afterHash": "eb71d69c57ea5f25d2799a2b9f30d02624ef589ef4a7f6ecd21e3d35261b166a"
+          },
+          {
+            "name": "assets/panteon-konstelar.js",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 19391,
+              "lines": 59,
+              "gzipBytes": 7199
+            },
+            "after": {
+              "files": 1,
+              "bytes": 19313,
+              "lines": 58,
+              "gzipBytes": 7172
+            },
+            "beforeHash": "994e9ac281bdc11ea77459298dd987dd45055c5837ef199d728d7936d0f98819",
+            "afterHash": "4aacda384a75aae6e74084bae54e404e495155b1d22494075be5127f4e7d364f"
+          },
+          {
+            "name": "assets/pule-ksiag.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 12399,
+              "lines": 65,
+              "gzipBytes": 4455
+            },
+            "after": {
+              "files": 1,
+              "bytes": 12902,
+              "lines": 103,
+              "gzipBytes": 4643
+            },
+            "beforeHash": "4758db19d2de5fc19058f10e96b325354216bfe1dbe7a7b5f0574dc79570548a",
+            "afterHash": "5bb5048b864d9adb0fcd66ebf8209e54de3789c748b83e0d08f20335325a94ff"
+          },
+          {
+            "name": "assets/rasy-zgloszenia.js",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 13593,
+              "lines": 49,
+              "gzipBytes": 4844
+            },
+            "after": {
+              "files": 1,
+              "bytes": 13557,
+              "lines": 49,
+              "gzipBytes": 4835
+            },
+            "beforeHash": "5c48525c5a1fe6b3d4462b6eb94537a432dcb8eaa4d92b38b3a459908438fd90",
+            "afterHash": "e2ce0c589eb02f7ea6a0d2fea6216eda547a06537441e20a9072d91da0bcbc07"
+          },
+          {
+            "name": "assets/rasy.js",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 13477,
+              "lines": 128,
+              "gzipBytes": 4792
+            },
+            "after": {
+              "files": 1,
+              "bytes": 13436,
+              "lines": 128,
+              "gzipBytes": 4792
+            },
+            "beforeHash": "8818f888b093005353a330984fd7794659300f7ec5c980f4f7c4fc89016ba8b6",
+            "afterHash": "53c3460d07dca076c473fa402800bfe2e59b19919a6b78092b5b8027f9a4fe94"
+          },
+          {
+            "name": "assets/rycerz.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 10684,
+              "lines": 57,
+              "gzipBytes": 4411
+            },
+            "after": {
+              "files": 1,
+              "bytes": 10594,
+              "lines": 99,
+              "gzipBytes": 4377
+            },
+            "beforeHash": "d208bdeff83f5feb3055f806de7ff9cae2e750643258a7adcc8ebf7b1b33683b",
+            "afterHash": "c468a1b777f5c278f81cd25b12f4f857a4d3ef2a5dd1b3d9bddf1003c04f53e4"
+          },
+          {
+            "name": "assets/talenty.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 8797,
+              "lines": 79,
+              "gzipBytes": 3318
+            },
+            "after": {
+              "files": 1,
+              "bytes": 8905,
+              "lines": 83,
+              "gzipBytes": 3361
+            },
+            "beforeHash": "34ff7633c01c1dd0b2a1b0b726258acb9b6dfd348a646f4fd738d2944d3360a1",
+            "afterHash": "eeedc5914d14b8f3e560afc400112779857596ccf2903d4bd2667031e553c9b3"
+          },
+          {
+            "name": "assets/towarzysze.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 46494,
+              "lines": 195,
+              "gzipBytes": 15264
+            },
+            "after": {
+              "files": 1,
+              "bytes": 46401,
+              "lines": 202,
+              "gzipBytes": 15345
+            },
+            "beforeHash": "fe224c53c5462234168614c7787764941bc3540889fa572d65f8c91a26b89568",
+            "afterHash": "22031db09bf017d3343f0b46dbc73349183c916acfa4d4171d75500580f22a3a"
+          },
+          {
+            "name": "assets/uplyw-czasu.js",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 24783,
+              "lines": 217,
+              "gzipBytes": 7358
+            },
+            "after": {
+              "files": 1,
+              "bytes": 24667,
+              "lines": 217,
+              "gzipBytes": 7331
+            },
+            "beforeHash": "749ea522940eefd258290329ceb54811fd3f750e76ceba9555b6d1a6037426aa",
+            "afterHash": "c92f425b6ea7165fbb1ba620f664ff3e50d079e6d719f9bb7d7158d4f3c07d8a"
+          },
+          {
+            "name": "assets/wojownik-zdolnosci.js",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 25081,
+              "lines": 144,
+              "gzipBytes": 8398
+            },
+            "after": {
+              "files": 1,
+              "bytes": 25068,
+              "lines": 144,
+              "gzipBytes": 8395
+            },
+            "beforeHash": "2197e3522a5f288014dc96a90094df30a5590ed7eaeec88a4453177814114d4e",
+            "afterHash": "2b9c0edb749aaf66e37b7c7dc41a47716d953c4fea7efe4ba0ef9db718ca5ba2"
+          },
+          {
+            "name": "assets/zdolnosci.js",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 22516,
+              "lines": 147,
+              "gzipBytes": 7942
+            },
+            "after": {
+              "files": 1,
+              "bytes": 22939,
+              "lines": 161,
+              "gzipBytes": 8203
+            },
+            "beforeHash": "517169892db691f4ed8ceb404469fc027011b4d2f7d15bf63b9f0f121d0a7bc3",
+            "afterHash": "679b3c296d60e80431c03818156265ebb16c0b75ed0f3e1f53f13a508d214b3b"
+          },
+          {
+            "name": "index.html",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 46266,
+              "lines": 219,
+              "gzipBytes": 15603
+            },
+            "after": {
+              "files": 1,
+              "bytes": 46326,
+              "lines": 220,
+              "gzipBytes": 15614
+            },
+            "beforeHash": "40236b021a41b71484ecdbf7c3cf64dfa38d8c464f3e56caa6f3c83a66de21ef",
+            "afterHash": "15e683be6124094c8f05e5c53893f5ef7adc31561fa13c9296835a4040adcbcd"
+          },
+          {
+            "name": "assets/wojownik-sciezki-wspolne.js",
+            "kind": "added",
+            "before": {
+              "files": 0,
+              "bytes": 0,
+              "lines": 0,
+              "gzipBytes": 0
+            },
+            "after": {
+              "files": 1,
+              "bytes": 2232,
+              "lines": 43,
+              "gzipBytes": 1055
+            },
+            "beforeHash": null,
+            "afterHash": "d5a118f429dcc5a12f3fe099594245e8366bf080316e2fd6b3e511d848b71b89"
+          }
+        ]
+      },
+      "method": {
+        "samples": 7,
+        "warmupRounds": 2,
+        "order": "A/B i B/A naprzemiennie",
+        "startup": "Nowy kontekst przeglądarki bez zapisu i cache; lokalny HTTP, ten sam proces Chromium i serwer RAM.",
+        "timings": "Czas performance.now w stronie; mediana 7 pomiarów; UI obejmuje synchroniczny handler, zapis i wymuszenie layoutu, nie czas do wyświetlenia klatki."
+      },
+      "startup": {
+        "before": {
+          "samples": [
+            282.29999999981374,
+            286.29999999981374,
+            260.80000000074506,
+            289.59999999962747,
+            277.90000000037253,
+            280.90000000037253,
+            279
+          ],
+          "medianMs": 280.90000000037253,
+          "minMs": 260.80000000074506,
+          "maxMs": 289.59999999962747
+        },
+        "after": {
+          "samples": [
+            260.6000000005588,
+            273,
+            285.29999999981374,
+            250.79999999981374,
+            269.70000000018626,
+            258.29999999981374,
+            270.30000000074506
+          ],
+          "medianMs": 269.70000000018626,
+          "minMs": 250.79999999981374,
+          "maxMs": 285.29999999981374
+        },
+        "timeReductionPercent": 3.9871840513248213,
+        "speedup": 1.0415276232857935
+      },
+      "scenarios": {
+        "calculate": {
+          "unit": "zestaw 8 postaci",
+          "loops": 4,
+          "before": {
+            "samples": [
+              118.55000000004657,
+              131.39999999990687,
+              141.07499999995343,
+              142.22500000009313,
+              134.82500000018626,
+              124.10000000009313,
+              133.32499999995343
+            ],
+            "medianMs": 133.32499999995343,
+            "minMs": 118.55000000004657,
+            "maxMs": 142.22500000009313
+          },
+          "after": {
+            "samples": [
+              96.8499999998603,
+              102.25,
+              102.625,
+              110.57499999995343,
+              105.67500000004657,
+              106.35000000009313,
+              105.64999999990687
+            ],
+            "medianMs": 105.64999999990687,
+            "minMs": 96.8499999998603,
+            "maxMs": 110.57499999995343
+          },
+          "resultHash": "ac0f99681e53b39b5d15a8ed991911201e403ca71ee7fc8b3a2268ba4157b624",
+          "timeReductionPercent": 20.75754734675135,
+          "speedup": 1.2619498343594033
+        },
+        "abilityState": {
+          "unit": "zestaw 8 postaci",
+          "loops": 4,
+          "before": {
+            "samples": [
+              9.774999999906868,
+              8.5,
+              8.399999999906868,
+              8.099999999860302,
+              8.5,
+              8.449999999953434,
+              9.174999999813735
+            ],
+            "medianMs": 8.5,
+            "minMs": 8.099999999860302,
+            "maxMs": 9.774999999906868
+          },
+          "after": {
+            "samples": [
+              8.200000000186265,
+              8.349999999860302,
+              6.425000000046566,
+              6.574999999953434,
+              6.699999999953434,
+              6.774999999906868,
+              7.649999999906868
+            ],
+            "medianMs": 6.774999999906868,
+            "minMs": 6.425000000046566,
+            "maxMs": 8.349999999860302
+          },
+          "resultHash": "7216fff642a786e143d80ee7cac8b2f2909e42c7ff9cbbbb547d79788ae87d86",
+          "timeReductionPercent": 20.294117648154497,
+          "speedup": 1.2546125461427078
+        },
+        "inventory500": {
+          "unit": "walidacja 500 przedmiotów",
+          "loops": 5,
+          "before": {
+            "samples": [
+              5.340000000037253,
+              4.980000000074506,
+              4.8199999999254945,
+              4.559999999962747,
+              6.2,
+              5.019999999925494,
+              6.619999999925494
+            ],
+            "medianMs": 5.019999999925494,
+            "minMs": 4.559999999962747,
+            "maxMs": 6.619999999925494
+          },
+          "after": {
+            "samples": [
+              2.259999999962747,
+              2.1,
+              2.040000000037253,
+              1.640000000037253,
+              1.9400000000372528,
+              1.959999999962747,
+              2.240000000037253
+            ],
+            "medianMs": 2.040000000037253,
+            "minMs": 1.640000000037253,
+            "maxMs": 2.259999999962747
+          },
+          "resultHash": "449a918f9dd48a71033e39c6da23b751b8b71de925a16c95bcf0d887054beb3d",
+          "timeReductionPercent": 59.36254979945159,
+          "speedup": 2.4607843136440306
+        },
+        "profiles98": {
+          "unit": "98 profili",
+          "loops": 1,
+          "before": {
+            "samples": [
+              164.8999999994412,
+              155.3999999994412,
+              160.40000000037253,
+              168,
+              164.30000000074506,
+              179,
+              156.8999999994412
+            ],
+            "medianMs": 164.30000000074506,
+            "minMs": 155.3999999994412,
+            "maxMs": 179
+          },
+          "after": {
+            "samples": [
+              132.59999999962747,
+              128.70000000018626,
+              118.79999999981374,
+              121.5,
+              116.79999999981374,
+              118.79999999981374,
+              119.40000000037253
+            ],
+            "medianMs": 119.40000000037253,
+            "minMs": 116.79999999981374,
+            "maxMs": 132.59999999962747
+          },
+          "resultHash": "dcfd328558e117d7fee30caec49aca257384a6d84b7eeb31d19091d3929969f0",
+          "timeReductionPercent": 27.32805842980458,
+          "speedup": 1.376046901174476
+        },
+        "perks": {
+          "unit": "zestaw 8 postaci",
+          "loops": 100,
+          "before": {
+            "samples": [
+              0.20100000000558793,
+              0.23599999999627472,
+              0.21,
+              0.2459999999962747,
+              0.21100000000558794,
+              0.1840000000037253,
+              0.2140000000037253
+            ],
+            "medianMs": 0.21100000000558794,
+            "minMs": 0.1840000000037253,
+            "maxMs": 0.2459999999962747
+          },
+          "after": {
+            "samples": [
+              0.025,
+              0.03700000000186265,
+              0.03299999999813735,
+              0.03299999999813735,
+              0.02800000000745058,
+              0.028999999994412065,
+              0.031000000005587936
+            ],
+            "medianMs": 0.031000000005587936,
+            "minMs": 0.025,
+            "maxMs": 0.03700000000186265
+          },
+          "resultHash": "0e8daf664accd3766e236bf376b63a2c9f307493031bc773be9a06ed50f3b396",
+          "timeReductionPercent": 85.3080568697787,
+          "speedup": 6.806451611856578
+        },
+        "uiEdit": {
+          "unit": "jedna edycja STR: Berserker poziom 25, 100 przedmiotów; handler + zapis + layout",
+          "before": {
+            "samples": [
+              158.92499999981374,
+              145.42500000004657,
+              143.22500000009313,
+              145.0250000001397,
+              148.05000000004657,
+              127.64999999990687,
+              141.94999999995343
+            ],
+            "medianMs": 145.0250000001397,
+            "minMs": 127.64999999990687,
+            "maxMs": 158.92499999981374
+          },
+          "after": {
+            "samples": [
+              65.27499999990687,
+              66.05000000004657,
+              62.875,
+              64,
+              55.125,
+              58.10000000009313,
+              59.675000000046566
+            ],
+            "medianMs": 62.875,
+            "minMs": 55.125,
+            "maxMs": 66.05000000004657
+          },
+          "timeReductionPercent": 56.645405964530646,
+          "speedup": 2.3065606361851243
+        }
+      },
+      "errors": []
+    },
+    {
+      "date": "2026-10-24T11:09:20.640Z",
+      "environment": {
+        "node": "v26.12.0",
+        "os": "Windows_NT 10.0.26200",
+        "cpu": "AMD Ryzen 7 7840HS with Radeon 780M Graphics",
+        "logicalCpus": 16,
+        "chromium": "156.0.8078.4"
+      },
+      "baseline": {
+        "scope": "Stan przed pierwszą partią review, nie przed implementacją ścieżek; złożony z kopii etapów i jawnej rekonstrukcji drobnych usunięć.",
+        "provenance": {
+          "assets/ekwipunek.js": {
+            "kind": "archive",
+            "file": ".tmp/review-ekwipunku-przed/ekwipunek.js"
+          },
+          "assets/bagaz.js": {
+            "kind": "archive",
+            "file": ".tmp/review-ekwipunku-przed/bagaz.js"
+          },
+          "assets/handel.js": {
+            "kind": "archive",
+            "file": ".tmp/review-ekwipunku-przed/handel.js"
+          },
+          "assets/zdolnosci.js": {
+            "kind": "reconstructed",
+            "file": ".tmp/review-ekwipunku-przed/zdolnosci.js"
+          },
+          "assets/druid.js": {
+            "kind": "reconstructed",
+            "file": ".tmp/review-ekwipunku-przed/druid.js"
+          },
+          "assets/rycerz.js": {
+            "kind": "archive",
+            "file": ".tmp/review-sciezek-przed/rycerz.js"
+          },
+          "assets/gladiator.js": {
+            "kind": "archive",
+            "file": ".tmp/review-sciezek-przed/gladiator.js"
+          },
+          "assets/berserker.js": {
+            "kind": "archive",
+            "file": ".tmp/review-sciezek-przed/berserker.js"
+          },
+          "assets/bronie.js": {
+            "kind": "archive",
+            "file": ".tmp/review-sciezek-przed/bronie.js"
+          },
+          "assets/mechanika-sciezek.js": {
+            "kind": "archive",
+            "file": ".tmp/review-sciezek-przed/mechanika-sciezek.js"
+          },
+          "assets/efekty-zdolnosci.js": {
+            "kind": "archive",
+            "file": ".tmp/review-sciezek-przed/efekty-zdolnosci.js"
+          },
+          "assets/pule-ksiag.js": {
+            "kind": "archive",
+            "file": ".tmp/review-pule-przed/pule-ksiag.js"
+          },
+          "assets/talenty.js": {
+            "kind": "archive",
+            "file": ".tmp/review-pule-przed/talenty.js"
+          },
+          "assets/limity-dzienne.js": {
+            "kind": "archive",
+            "file": ".tmp/review-pule-przed/limity-dzienne.js"
+          },
+          "assets/towarzysze.js": {
+            "kind": "archive",
+            "file": ".tmp/review-towarzysze-przed/towarzysze.js"
+          },
+          "assets/rasy.js": {
+            "kind": "reconstructed"
+          },
+          "assets/czarnoksieznik.js": {
+            "kind": "reconstructed"
+          },
+          "assets/kaplan-mnich-ksiegi.js": {
+            "kind": "reconstructed"
+          },
+          "assets/czarnoksieznik-decyzje.js": {
+            "kind": "reconstructed"
+          },
+          "assets/kleryk-kuzni.js": {
+            "kind": "reconstructed"
+          },
+          "assets/panteon-konstelar.js": {
+            "kind": "reconstructed"
+          },
+          "assets/rasy-zgloszenia.js": {
+            "kind": "reconstructed"
+          },
+          "assets/wojownik-zdolnosci.js": {
+            "kind": "reconstructed"
+          },
+          "assets/uplyw-czasu.js": {
+            "kind": "reconstructed"
+          },
+          "index.html": {
+            "kind": "reconstructed"
+          },
+          "assets/wojownik-sciezki-wspolne.js": {
+            "kind": "added"
+          }
+        }
+      },
+      "size": {
+        "loadedJS": {
+          "before": {
+            "files": 75,
+            "bytes": 6798476,
+            "lines": 21538,
+            "gzipBytes": 1792869
+          },
+          "after": {
+            "files": 76,
+            "bytes": 6800307,
+            "lines": 21764,
+            "gzipBytes": 1794327
+          }
+        },
+        "logicJS": {
+          "before": {
+            "files": 66,
+            "bytes": 1175525,
+            "lines": 6734,
+            "gzipBytes": 401270
+          },
+          "after": {
+            "files": 67,
+            "bytes": 1177356,
+            "lines": 6960,
+            "gzipBytes": 402728
+          }
+        },
+        "entryAndAssets": {
+          "before": {
+            "files": 91,
+            "bytes": 7132972,
+            "lines": 23025,
+            "gzipBytes": 2044459
+          },
+          "after": {
+            "files": 92,
+            "bytes": 7134863,
+            "lines": 23252,
+            "gzipBytes": 2045928
+          }
+        },
+        "changed": {
+          "before": {
+            "files": 25,
+            "bytes": 436089,
+            "lines": 2868,
+            "gzipBytes": 152609
+          },
+          "after": {
+            "files": 26,
+            "bytes": 437980,
+            "lines": 3095,
+            "gzipBytes": 154078
+          }
+        },
+        "files": [
+          {
+            "name": "assets/bagaz.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 8556,
+              "lines": 80,
+              "gzipBytes": 3349
+            },
+            "after": {
+              "files": 1,
+              "bytes": 8543,
+              "lines": 80,
+              "gzipBytes": 3341
+            },
+            "beforeHash": "b0f2e76908211fb11371f10ae9881bfaa0e96ce29142a434bd99727e447ac05b",
+            "afterHash": "09ed2fbf1c97c6b6215ed7c94c25dbc10c414c29e12696a8d34ca4521162acea"
+          },
+          {
+            "name": "assets/berserker.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 9083,
+              "lines": 48,
+              "gzipBytes": 3475
+            },
+            "after": {
+              "files": 1,
+              "bytes": 8648,
+              "lines": 88,
+              "gzipBytes": 3465
+            },
+            "beforeHash": "2801c829ca99c519daab426e3898c427b6a4ae4589105ecdce4a024eb41f0042",
+            "afterHash": "c5776c76918d57321935ba9acd92b2021840c8fc07e9bf42f87cdeee6593f58d"
+          },
+          {
+            "name": "assets/bronie.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 11195,
+              "lines": 94,
+              "gzipBytes": 3930
+            },
+            "after": {
+              "files": 1,
+              "bytes": 11055,
+              "lines": 96,
+              "gzipBytes": 3909
+            },
+            "beforeHash": "9d97edcdaa968821c3be2e1cbb6f8aabe7b649ac43fec507adc3223a44ccd20c",
+            "afterHash": "ccda6bb885f06c46d2d5be6c8c4e090ada4d2238422746caf50888e55d8ef0b9"
+          },
+          {
+            "name": "assets/czarnoksieznik-decyzje.js",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 42077,
+              "lines": 474,
+              "gzipBytes": 12805
+            },
+            "after": {
+              "files": 1,
+              "bytes": 41949,
+              "lines": 472,
+              "gzipBytes": 12782
+            },
+            "beforeHash": "1f76e110d358aa729b1542f9283f19d19cb8d987573cd3f6a85a2df1dcedbf42",
+            "afterHash": "79d54f273f87610f1a639a64397c35311b0ba68993fb8f654a3884f700aec22f"
+          },
+          {
+            "name": "assets/czarnoksieznik.js",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 9731,
+              "lines": 64,
+              "gzipBytes": 3908
+            },
+            "after": {
+              "files": 1,
+              "bytes": 9706,
+              "lines": 64,
+              "gzipBytes": 3900
+            },
+            "beforeHash": "83a1b194f2eee3e2b9a9d8e24e23faa47dce27f8de7c0117c469c96a0d110e55",
+            "afterHash": "b3d8970c70ecb2264516651abddd852c6caf79095124a705b942e7a931600803"
+          },
+          {
+            "name": "assets/druid.js",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 19644,
+              "lines": 118,
+              "gzipBytes": 6911
+            },
+            "after": {
+              "files": 1,
+              "bytes": 19615,
+              "lines": 117,
+              "gzipBytes": 6906
+            },
+            "beforeHash": "4f105b07a035473e5197d5a7fd59373d5e96b17c6ae905d9812f8ac68c7fe608",
+            "afterHash": "f56dbc7bd7ab14babdedc9178c5dbad3d8bec128a5f9a234879255d84215e917"
+          },
+          {
+            "name": "assets/efekty-zdolnosci.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 27146,
+              "lines": 182,
+              "gzipBytes": 9277
+            },
+            "after": {
+              "files": 1,
+              "bytes": 26946,
+              "lines": 184,
+              "gzipBytes": 9311
+            },
+            "beforeHash": "dcfa128933a90e502547e190830f79df4f3ed0f0ef8dc587a1d68cc9d36220ee",
+            "afterHash": "093f29d7a477fb62161a6b7d19d0cb1bfcc4cccd135e6e7dce8327acf892b8e3"
+          },
+          {
+            "name": "assets/ekwipunek.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 5408,
+              "lines": 55,
+              "gzipBytes": 2184
+            },
+            "after": {
+              "files": 1,
+              "bytes": 5529,
+              "lines": 56,
+              "gzipBytes": 2197
+            },
+            "beforeHash": "c7b5dc260222780dad77af37e5fe96a679d36b477c49e3a5a80e6d9d1c1d069a",
+            "afterHash": "f66d0b9a677036ec1077f73069d0c2db9bdeb612719967d59735d635144637ab"
+          },
+          {
+            "name": "assets/gladiator.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 7594,
+              "lines": 56,
+              "gzipBytes": 2926
+            },
+            "after": {
+              "files": 1,
+              "bytes": 7150,
+              "lines": 58,
+              "gzipBytes": 2802
+            },
+            "beforeHash": "f10f5cd7d5388f296a72f0ab743e3b05c6df430ae0a790dec54de53d6f9fb884",
+            "afterHash": "a077559ecae7ecb0a9db7497218a52e761ebd27abc59c47306493e834539d51d"
+          },
+          {
+            "name": "assets/handel.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 16487,
+              "lines": 78,
+              "gzipBytes": 5811
+            },
+            "after": {
+              "files": 1,
+              "bytes": 16544,
+              "lines": 89,
+              "gzipBytes": 5829
+            },
+            "beforeHash": "8858d6717f01a69ebd43ddacaad238ca741061854f005ae95813165f34c36602",
+            "afterHash": "0bc13cb794421b4e3c4cab4ed6f2e04a94d4419b6416ffdb8e33a7ecba655206"
+          },
+          {
+            "name": "assets/kaplan-mnich-ksiegi.js",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 6656,
+              "lines": 42,
+              "gzipBytes": 2726
+            },
+            "after": {
+              "files": 1,
+              "bytes": 6631,
+              "lines": 42,
+              "gzipBytes": 2716
+            },
+            "beforeHash": "3b860a3352020732d2e28779ffac4f9dfb28987a22724fae4d8ea7793502a525",
+            "afterHash": "762541d8626d0051660c4a1b43d8d5d2d07746da5eb89de78afe4a0e0901bd8b"
+          },
+          {
+            "name": "assets/kleryk-kuzni.js",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 14023,
+              "lines": 71,
+              "gzipBytes": 5235
+            },
+            "after": {
+              "files": 1,
+              "bytes": 14014,
+              "lines": 71,
+              "gzipBytes": 5229
+            },
+            "beforeHash": "016f68cfebff2ec7fa86be3060a1a7a0a3912cf69b68acf16365ea7073b857dc",
+            "afterHash": "52212b2e88a1b097b77344ef30b7655c028fe79917299c4b61964351dd42f587"
+          },
+          {
+            "name": "assets/limity-dzienne.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 2918,
+              "lines": 21,
+              "gzipBytes": 1561
+            },
+            "after": {
+              "files": 1,
+              "bytes": 2877,
+              "lines": 32,
+              "gzipBytes": 1534
+            },
+            "beforeHash": "00c8882d798d65031ee39ae88a7a572829462daa6ee939919642f44b80e45f86",
+            "afterHash": "6f9d010fe78937d6a872bc6681adc457309c17029f49d38620827dc4e85b2aad"
+          },
+          {
+            "name": "assets/mechanika-sciezek.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 12090,
+              "lines": 126,
+              "gzipBytes": 4927
+            },
+            "after": {
+              "files": 1,
+              "bytes": 12433,
+              "lines": 139,
+              "gzipBytes": 5034
+            },
+            "beforeHash": "0ef41c98bfdf41265efa3e2e9b6cf9449c63b5654e2afa1f2620f3b681a703f1",
+            "afterHash": "eb71d69c57ea5f25d2799a2b9f30d02624ef589ef4a7f6ecd21e3d35261b166a"
+          },
+          {
+            "name": "assets/panteon-konstelar.js",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 19391,
+              "lines": 59,
+              "gzipBytes": 7199
+            },
+            "after": {
+              "files": 1,
+              "bytes": 19313,
+              "lines": 58,
+              "gzipBytes": 7172
+            },
+            "beforeHash": "994e9ac281bdc11ea77459298dd987dd45055c5837ef199d728d7936d0f98819",
+            "afterHash": "4aacda384a75aae6e74084bae54e404e495155b1d22494075be5127f4e7d364f"
+          },
+          {
+            "name": "assets/pule-ksiag.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 12399,
+              "lines": 65,
+              "gzipBytes": 4455
+            },
+            "after": {
+              "files": 1,
+              "bytes": 12902,
+              "lines": 103,
+              "gzipBytes": 4643
+            },
+            "beforeHash": "4758db19d2de5fc19058f10e96b325354216bfe1dbe7a7b5f0574dc79570548a",
+            "afterHash": "5bb5048b864d9adb0fcd66ebf8209e54de3789c748b83e0d08f20335325a94ff"
+          },
+          {
+            "name": "assets/rasy-zgloszenia.js",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 13593,
+              "lines": 49,
+              "gzipBytes": 4844
+            },
+            "after": {
+              "files": 1,
+              "bytes": 13557,
+              "lines": 49,
+              "gzipBytes": 4835
+            },
+            "beforeHash": "5c48525c5a1fe6b3d4462b6eb94537a432dcb8eaa4d92b38b3a459908438fd90",
+            "afterHash": "e2ce0c589eb02f7ea6a0d2fea6216eda547a06537441e20a9072d91da0bcbc07"
+          },
+          {
+            "name": "assets/rasy.js",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 13477,
+              "lines": 128,
+              "gzipBytes": 4792
+            },
+            "after": {
+              "files": 1,
+              "bytes": 13436,
+              "lines": 128,
+              "gzipBytes": 4792
+            },
+            "beforeHash": "8818f888b093005353a330984fd7794659300f7ec5c980f4f7c4fc89016ba8b6",
+            "afterHash": "53c3460d07dca076c473fa402800bfe2e59b19919a6b78092b5b8027f9a4fe94"
+          },
+          {
+            "name": "assets/rycerz.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 10684,
+              "lines": 57,
+              "gzipBytes": 4411
+            },
+            "after": {
+              "files": 1,
+              "bytes": 10594,
+              "lines": 99,
+              "gzipBytes": 4377
+            },
+            "beforeHash": "d208bdeff83f5feb3055f806de7ff9cae2e750643258a7adcc8ebf7b1b33683b",
+            "afterHash": "c468a1b777f5c278f81cd25b12f4f857a4d3ef2a5dd1b3d9bddf1003c04f53e4"
+          },
+          {
+            "name": "assets/talenty.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 8797,
+              "lines": 79,
+              "gzipBytes": 3318
+            },
+            "after": {
+              "files": 1,
+              "bytes": 8905,
+              "lines": 83,
+              "gzipBytes": 3361
+            },
+            "beforeHash": "34ff7633c01c1dd0b2a1b0b726258acb9b6dfd348a646f4fd738d2944d3360a1",
+            "afterHash": "eeedc5914d14b8f3e560afc400112779857596ccf2903d4bd2667031e553c9b3"
+          },
+          {
+            "name": "assets/towarzysze.js",
+            "kind": "archive",
+            "before": {
+              "files": 1,
+              "bytes": 46494,
+              "lines": 195,
+              "gzipBytes": 15264
+            },
+            "after": {
+              "files": 1,
+              "bytes": 46401,
+              "lines": 202,
+              "gzipBytes": 15345
+            },
+            "beforeHash": "fe224c53c5462234168614c7787764941bc3540889fa572d65f8c91a26b89568",
+            "afterHash": "22031db09bf017d3343f0b46dbc73349183c916acfa4d4171d75500580f22a3a"
+          },
+          {
+            "name": "assets/uplyw-czasu.js",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 24783,
+              "lines": 217,
+              "gzipBytes": 7358
+            },
+            "after": {
+              "files": 1,
+              "bytes": 24667,
+              "lines": 217,
+              "gzipBytes": 7331
+            },
+            "beforeHash": "749ea522940eefd258290329ceb54811fd3f750e76ceba9555b6d1a6037426aa",
+            "afterHash": "c92f425b6ea7165fbb1ba620f664ff3e50d079e6d719f9bb7d7158d4f3c07d8a"
+          },
+          {
+            "name": "assets/wojownik-zdolnosci.js",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 25081,
+              "lines": 144,
+              "gzipBytes": 8398
+            },
+            "after": {
+              "files": 1,
+              "bytes": 25068,
+              "lines": 144,
+              "gzipBytes": 8395
+            },
+            "beforeHash": "2197e3522a5f288014dc96a90094df30a5590ed7eaeec88a4453177814114d4e",
+            "afterHash": "2b9c0edb749aaf66e37b7c7dc41a47716d953c4fea7efe4ba0ef9db718ca5ba2"
+          },
+          {
+            "name": "assets/zdolnosci.js",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 22516,
+              "lines": 147,
+              "gzipBytes": 7942
+            },
+            "after": {
+              "files": 1,
+              "bytes": 22939,
+              "lines": 161,
+              "gzipBytes": 8203
+            },
+            "beforeHash": "517169892db691f4ed8ceb404469fc027011b4d2f7d15bf63b9f0f121d0a7bc3",
+            "afterHash": "679b3c296d60e80431c03818156265ebb16c0b75ed0f3e1f53f13a508d214b3b"
+          },
+          {
+            "name": "index.html",
+            "kind": "reconstructed",
+            "before": {
+              "files": 1,
+              "bytes": 46266,
+              "lines": 219,
+              "gzipBytes": 15603
+            },
+            "after": {
+              "files": 1,
+              "bytes": 46326,
+              "lines": 220,
+              "gzipBytes": 15614
+            },
+            "beforeHash": "40236b021a41b71484ecdbf7c3cf64dfa38d8c464f3e56caa6f3c83a66de21ef",
+            "afterHash": "15e683be6124094c8f05e5c53893f5ef7adc31561fa13c9296835a4040adcbcd"
+          },
+          {
+            "name": "assets/wojownik-sciezki-wspolne.js",
+            "kind": "added",
+            "before": {
+              "files": 0,
+              "bytes": 0,
+              "lines": 0,
+              "gzipBytes": 0
+            },
+            "after": {
+              "files": 1,
+              "bytes": 2232,
+              "lines": 43,
+              "gzipBytes": 1055
+            },
+            "beforeHash": null,
+            "afterHash": "d5a118f429dcc5a12f3fe099594245e8366bf080316e2fd6b3e511d848b71b89"
+          }
+        ]
+      },
+      "method": {
+        "samples": 7,
+        "warmupRounds": 2,
+        "startupWarmupRounds": 1,
+        "order": "A/B i B/A naprzemiennie",
+        "startup": "Nowy kontekst przeglądarki bez zapisu i cache; lokalny HTTP, ten sam proces Chromium i serwer RAM.",
+        "timings": "Czas performance.now w stronie; mediana 7 pomiarów; UI obejmuje synchroniczny handler, zapis i wymuszenie layoutu, nie czas do wyświetlenia klatki."
+      },
+      "startup": {
+        "before": {
+          "samples": [
+            289.29999999981374,
+            314.29999999981374,
+            295.90000000037253,
+            334.40000000037253,
+            324.8999999994412,
+            318.70000000018626,
+            319.79999999981374
+          ],
+          "medianMs": 318.70000000018626,
+          "minMs": 289.29999999981374,
+          "maxMs": 334.40000000037253
+        },
+        "after": {
+          "samples": [
+            281.90000000037253,
+            283,
+            282.90000000037253,
+            313.19999999925494,
+            338.20000000018626,
+            324.70000000018626,
+            314.79999999981374
+          ],
+          "medianMs": 313.19999999925494,
+          "minMs": 281.90000000037253,
+          "maxMs": 338.20000000018626
+        },
+        "timeReductionPercent": 1.7257609039623811,
+        "speedup": 1.0175606641154036
+      },
+      "scenarios": {
+        "calculate": {
+          "unit": "zestaw 8 postaci",
+          "loops": 4,
+          "before": {
+            "samples": [
+              228.64999999990687,
+              221.2249999998603,
+              224.9000000001397,
+              222.22500000009313,
+              211.9000000001397,
+              206.94999999995343,
+              225.82499999995343
+            ],
+            "medianMs": 222.22500000009313,
+            "minMs": 206.94999999995343,
+            "maxMs": 228.64999999990687
+          },
+          "after": {
+            "samples": [
+              177.05000000004657,
+              166.67500000004657,
+              197.44999999995343,
+              171.89999999990687,
+              158.30000000004657,
+              171.80000000004657,
+              175.1500000001397
+            ],
+            "medianMs": 171.89999999990687,
+            "minMs": 158.30000000004657,
+            "maxMs": 197.44999999995343
+          },
+          "resultHash": "ac0f99681e53b39b5d15a8ed991911201e403ca71ee7fc8b3a2268ba4157b624",
+          "timeReductionPercent": 22.64596692548776,
+          "speedup": 1.292757417104209
+        },
+        "abilityState": {
+          "unit": "zestaw 8 postaci",
+          "loops": 4,
+          "before": {
+            "samples": [
+              16.1500000001397,
+              15.800000000046566,
+              15.324999999953434,
+              15.475000000093132,
+              15.049999999813735,
+              15.175000000046566,
+              15.550000000046566
+            ],
+            "medianMs": 15.475000000093132,
+            "minMs": 15.049999999813735,
+            "maxMs": 16.1500000001397
+          },
+          "after": {
+            "samples": [
+              12.275000000139698,
+              12.25,
+              13.800000000046566,
+              10.924999999813735,
+              12.675000000046566,
+              12.300000000046566,
+              12.550000000046566
+            ],
+            "medianMs": 12.300000000046566,
+            "minMs": 10.924999999813735,
+            "maxMs": 13.800000000046566
+          },
+          "resultHash": "7216fff642a786e143d80ee7cac8b2f2909e42c7ff9cbbbb547d79788ae87d86",
+          "timeReductionPercent": 20.516962843473074,
+          "speedup": 1.2581300813036216
+        },
+        "inventory500": {
+          "unit": "walidacja 500 przedmiotów",
+          "loops": 5,
+          "before": {
+            "samples": [
+              8.5,
+              8.040000000037253,
+              8.259999999962748,
+              8.2,
+              9.6,
+              8.059999999962747,
+              9.57999999988824
+            ],
+            "medianMs": 8.259999999962748,
+            "minMs": 8.040000000037253,
+            "maxMs": 9.6
+          },
+          "after": {
+            "samples": [
+              3.1599999999627473,
+              3.4800000000745057,
+              2.680000000074506,
+              3.219999999925494,
+              3.4200000001117585,
+              2.680000000074506,
+              3.3
+            ],
+            "medianMs": 3.219999999925494,
+            "minMs": 2.680000000074506,
+            "maxMs": 3.4800000000745057
+          },
+          "resultHash": "449a918f9dd48a71033e39c6da23b751b8b71de925a16c95bcf0d887054beb3d",
+          "timeReductionPercent": 61.01694915326856,
+          "speedup": 2.5652173913521343
+        },
+        "profiles98": {
+          "unit": "98 profili",
+          "loops": 1,
+          "before": {
+            "samples": [
+              255.6000000005588,
+              246.5,
+              234.29999999981374,
+              254.69999999925494,
+              239.69999999925494,
+              269.20000000018626,
+              283.80000000074506
+            ],
+            "medianMs": 254.69999999925494,
+            "minMs": 234.29999999981374,
+            "maxMs": 283.80000000074506
+          },
+          "after": {
+            "samples": [
+              205.1000000005588,
+              190.6000000005588,
+              195.1000000005588,
+              197.30000000074506,
+              200.70000000018626,
+              196.5,
+              187.29999999981374
+            ],
+            "medianMs": 196.5,
+            "minMs": 187.29999999981374,
+            "maxMs": 205.1000000005588
+          },
+          "resultHash": "dcfd328558e117d7fee30caec49aca257384a6d84b7eeb31d19091d3929969f0",
+          "timeReductionPercent": 22.850412249479856,
+          "speedup": 1.2961832061030787
+        },
+        "perks": {
+          "unit": "zestaw 8 postaci",
+          "loops": 100,
+          "before": {
+            "samples": [
+              0.45,
+              0.40200000000186265,
+              0.40299999999813735,
+              0.40400000000372527,
+              0.41200000000186265,
+              0.46399999999441205,
+              0.4309999999962747
+            ],
+            "medianMs": 0.41200000000186265,
+            "minMs": 0.40200000000186265,
+            "maxMs": 0.46399999999441205
+          },
+          "after": {
+            "samples": [
+              0.075,
+              0.07100000000558794,
+              0.08,
+              0.06100000000558794,
+              0.08299999999813736,
+              0.05599999999627471,
+              0.042000000001862645
+            ],
+            "medianMs": 0.07100000000558794,
+            "minMs": 0.042000000001862645,
+            "maxMs": 0.08299999999813736
+          },
+          "resultHash": "0e8daf664accd3766e236bf376b63a2c9f307493031bc773be9a06ed50f3b396",
+          "timeReductionPercent": 82.76699028998375,
+          "speedup": 5.802816900977984
+        },
+        "uiEdit": {
+          "unit": "jedna edycja STR: Berserker poziom 25, 100 przedmiotów; handler + zapis + layout",
+          "before": {
+            "samples": [
+              199.82499999995343,
+              209.52499999990687,
+              196.77499999990687,
+              189.17499999981374,
+              192.04999999981374,
+              177,
+              177.67499999981374
+            ],
+            "medianMs": 192.04999999981374,
+            "minMs": 177,
+            "maxMs": 209.52499999990687
+          },
+          "after": {
+            "samples": [
+              101.82500000018626,
+              103.60000000009313,
+              100.32500000018626,
+              101.55000000004657,
+              99.30000000004657,
+              96.80000000004657,
+              98.125
+            ],
+            "medianMs": 100.32500000018626,
+            "minMs": 96.80000000004657,
+            "maxMs": 103.60000000009313
+          },
+          "resultHash": "a8a231a71794168d6ec3651ab1ac8eed6200f635fab3d57a0f35b39d90dbbc5f",
+          "timeReductionPercent": 47.76099973950348,
+          "speedup": 1.9142785945622445
+        }
+      },
+      "errors": []
+    }
+  ]
+}

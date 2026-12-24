@@ -1,0 +1,10 @@
+# Mech-pancerz — etap 1, 2026-10-25
+
+Użytkownik zatwierdził osobny panel Życia/Pancerza, przejmowanie obrażeń i blokowanie akcji przy unieruchomieniu. Źródło: 10.1.0, str. 70. To **częściowa implementacja**, nie zakończenie Technologicznej Piechoty.
+
+Dodano `assets/mech-pancerz.js`, jawny defer przed app.js, oraz opcjonalny walidowany stan bohatera `mech`. Panel znajduje się w Ekwipunku od poziomu 14 tej ścieżki. Konstrukcja pobiera 2 PP; 10 żelaza, części za 6 złota i 6 godzin wymagają potwierdzenia rozliczenia poza kartą. Maksymalne Życie zapamiętywane w chwili budowy z INT; późniejsze zmiany INT nie leczą konstrukcji. Wejście/wyjście zużywa 1 turę z bieżącej puli, także wyjście przy 0 Życia. Naprawa poza konstrukcją wymaga potwierdzenia Złomu/czasu, przywraca do 10 Życia na jednostkę, bez przeleczenia.
+
+Formularz obrażeń w zajętym Mechu kieruje obrażenia do niego, stosując Pancerz 4 i brak Odporności/Osłony pilota. Podgląd nic nie zmienia; zatwierdzenie nie nalicza osobistych efektów obrażeń pilota. Przy progu −maksymalnego Życia konstrukcja zostaje zniszczona i pilot przestaje w niej przebywać. Wyraźny komunikat nakazuje rozliczyć osobno wybuch 2d12+4 prawdziwych natychmiastowych obrażeń w 3 j., również wobec pilota. Zniszczonego Mecha nie można naprawić, tylko zbudować od nowa.
+
+Przy 0 Życia blokowane są plany i rzucanie zdolności, także przed etapowaniem i wyjątkami MG. **Pozostaje do zrobienia** pełne spięcie blokady z innymi ścieżkami działań (ruch/zdarzenia/atak poza rzucaniem), warunkowa zamiana wszystkich przeliczników STR→INT oraz pozostałe perki ścieżki: Energia, modyfikowanie broni, Megafon, odrzutowe i magnetyczne efekty, kabina/wspomaganie. Nie deklarować, że ścieżka jest zakończona. Nie pytać ponownie o zgodę na sam panel.
+Test `mech.test.cjs`: budowa i jej koszt, czas wejścia/wyjścia, redukcja Pancerzem, brak zmian pilota, unieruchomienie, naprawa, wybuch/zniszczenie, odbudowa, walidacja/reload i faktyczny panel. Bez zmiany HANDOFF, PDF, klucza localStorage i bez publikacji.
