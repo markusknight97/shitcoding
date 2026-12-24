@@ -1,0 +1,18 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {chromium}=require('C:/Users/marku/AppData/Local/Temp/opencode/warcraft-pdf-tools/node_modules/playwright'),{createPreview}=require('./preview.cjs');
+(async()=>{const server=createPreview();await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch();try{const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:'+server.address().port+'/');
+ await page.evaluate(()=>{const key='warcraft-rpg-10.1-local-v1',all=JSON.parse(localStorage.getItem(key)),h=WarcraftTest.validate(WarcraftTest.fresh());Object.assign(h,{className:'Druid',path:'Adept Astromancji',extraPU:100});h.abilityState.purchases=['druid-feral:1:forma-kota','druid-feral:1:forma-niedzwiedzia','druid-balance:1:ksiezycowy-ogien'];h.current.hp=30;h.current.energy=30;all.heroes=[h];all.selected=h.id;localStorage.setItem(key,JSON.stringify(all));});await page.reload();
+ assert.equal(await page.locator('#stardustCurrent').inputValue(),'0');assert.equal(await page.locator('#stardustCombat').count(),0);
+ await page.locator('[data-character-tab="abilities"]').click();await page.locator('[data-owned-tab="active"]').click();
+ const cast=(id,outcome='success')=>page.locator('#owned-active [data-cast-ability="'+id+'"][data-cast-outcome="'+outcome+'"]');
+ await cast('druid-balance:1:ksiezycowy-ogien').click();assert.equal(await page.locator('#stardustCurrent').inputValue(),'1');await page.locator('#nextCastingTurn').click();
+ // Transformacja ma „Szansa: pewne” — dostępny jest tylko przycisk sukcesu.
+ assert.equal(await cast('druid-feral:1:forma-niedzwiedzia','failure').count(),0);await page.locator('#nextCastingTurn').click();
+ await cast('druid-feral:1:forma-niedzwiedzia').click();assert.equal(await page.locator('#owned-active .ability-row.active-transformation').count(),1);assert.match(await cast('druid-feral:1:forma-niedzwiedzia').textContent(),/powrót/);await page.locator('#nextCastingTurn').click();assert.equal(await page.locator('#stardustCurrent').inputValue(),'2');
+ await page.reload();await page.locator('[data-character-tab="abilities"]').click();await page.locator('[data-owned-tab="active"]').click();assert.equal(await page.locator('#owned-active .ability-row.active-transformation').count(),1);assert.equal(await page.locator('#stardustCurrent').inputValue(),'2');
+ await cast('druid-feral:1:forma-niedzwiedzia').click();assert.equal(await page.locator('#owned-active .ability-row.active-transformation').count(),0);await page.locator('#nextCastingTurn').click();assert.equal(await page.locator('#stardustCurrent').inputValue(),'2');
+ await page.setViewportSize({width:390,height:844});await cast('druid-feral:1:forma-kota').click();assert.equal(await page.locator('#owned-active .ability-row.active-transformation').count(),1);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await page.locator('[data-character-tab="overview"]').click();await page.locator('#stardustQuiet').click();assert.equal(await page.locator('#stardustCurrent').inputValue(),'0');await page.locator('[data-character-tab="abilities"]').click();await page.locator('#nextCastingTurn').click();assert.equal(await page.locator('#stardustCurrent').inputValue(),'1');
+ assert.deepEqual(errors,[]);console.log('PASS: GP controls, success/failure buttons, green active form, next turn gain, reload, return, expiry control and 390px');
+ }finally{await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});

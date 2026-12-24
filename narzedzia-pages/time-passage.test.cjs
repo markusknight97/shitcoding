@@ -1,0 +1,35 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {chromium}=require('C:/Users/marku/AppData/Local/Temp/opencode/warcraft-pdf-tools/node_modules/playwright');
+const {createPreview}=require('./preview.cjs');
+(async()=>{const server=createPreview();await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch();try{
+ const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());await page.goto('http://127.0.0.1:'+server.address().port+'/');
+ const r=await page.evaluate(()=>{
+  const h=WarcraftTest.validate(WarcraftTest.fresh());h.className='Druid';h.path='Adept Astromancji';h.level=25;for(const a of Object.values(h.attrs))a.base=80;
+  const c=()=>WarcraftTest.calculate(h),a=id=>WarcraftAbilities.byId[id],out={};h.abilityState.extraBooks=['druid-feral@3'];
+  h.current.energy=0;WarcraftCasting.nextTurn(h);out.regen=h.current.energy;
+  h.castingTurns.uses['state:no-energy-regeneration']={turn:h.castingTurns.turn,count:1};WarcraftCasting.nextTurn(h);out.blocked=h.current.energy;delete h.castingTurns.uses['state:no-energy-regeneration'];
+  h.stardust.current=4;WarcraftTime.endCombat(h,{minutes:1});out.minuteEnergy=h.current.energy;out.minuteGP=h.stardust.current;WarcraftTime.endCombat(h,{minutes:1});out.secondMinuteGP=h.stardust.current;WarcraftTime.endCombat(h,{minutes:10});out.tenMinutesGP=h.stardust.current;out.full=h.current.energy===c().stats.energy;
+  h.current.stamina=2;WarcraftCasting.nextTurn(h);out.noTurnStamina=h.current.stamina===2;WarcraftTime.endCombat(h,{minutes:0});out.noRestNoStamina=h.current.stamina===2;WarcraftTime.endCombat(h,{minutes:2});out.restStamina=h.current.stamina===4;const staminaMax=c().stats.stamina;h.current.stamina=staminaMax-1,WarcraftTime.endCombat(h,{minutes:5});out.restStaminaCap=h.current.stamina===staminaMax;
+  h.abilityState.purchases=['druid-feral:1:forma-niedzwiedzia','druid-feral:2:zelaznokora-skora','druid-feral:2:tarcza-zywej-kory','druid-feral:3:dzika-regeneracja','druid-restoration:1:sadzonki'];h.current.hp=10;
+  const before=c().stats.hp;out.enter=WarcraftCasting.cast(a('druid-feral:1:forma-niedzwiedzia'),h,c()).ok;out.lifeIncrease=h.current.hp===10+c().stats.hp-before;
+  const armor=c().armor;WarcraftDruid.onDamage(h,c(),{total:0,parts:[{incoming:5}]});out.armorOne=c().armor-armor;WarcraftDruid.onDamage(h,c(),{total:0,parts:[{incoming:2}]});out.armorTwo=c().armor-armor;
+  WarcraftCasting.nextTurn(h);out.expiredArmor=c().armor===armor;
+  out.shield=WarcraftCasting.cast(a('druid-feral:2:tarcza-zywej-kory'),h,c()).ok;out.normalAlongside=WarcraftCasting.cast(a('druid-feral:1:forma-niedzwiedzia'),h,c()).ok;
+  h.current.hp=c().stats.hp;WarcraftTime.clampFormLife(h,c().stats.hp-10);out.lifeClamped=h.current.hp===c().stats.hp;
+  WarcraftCasting.nextTurn(h);out.seed1=WarcraftCasting.cast(a('druid-restoration:1:sadzonki'),h,c()).ok;out.seed2=WarcraftCasting.cast(a('druid-restoration:1:sadzonki'),h,c()).ok;out.seed3=WarcraftCasting.cast(a('druid-restoration:1:sadzonki'),h,c()).ok;
+  WarcraftCasting.nextTurn(h);const hp=h.current.hp;out.healCast=WarcraftCasting.cast(a('druid-feral:3:dzika-regeneracja'),h,c()).ok;WarcraftCasting.nextTurn(h);out.manualHealing=h.current.hp===hp;out.healingTracked=WarcraftTime.activeEffects(h).some(e=>e.label.includes('Regeneracja'));
+  for(const key of ['correlation','next-moon','next-sun','influence','shadow-attack','basic-focus'])WarcraftDruid.spend(h,0),h.castingTurns.uses['druid:'+key]={turn:h.castingTurns.turn,count:1};WarcraftTime.endCombat(h,{minutes:1});out.cleared=['correlation','next-moon','next-sun','influence','shadow-attack','basic-focus'].every(k=>!h.castingTurns.uses['druid:'+k]);out.healingExpired=!WarcraftTime.activeEffects(h).some(e=>e.label.includes('Regeneracja'));
+   const dwarf=WarcraftTest.validate(WarcraftTest.fresh());dwarf.race='Krasnoludy';dwarf.subrace=RACE_DETAILS.Krasnoludy.subraces.find(s=>/miedziobrod/i.test(s.name)).name;
+   const stone=WarcraftSourceAbilities.owned(dwarf).find(a=>a.name==='Forma z kamienia'),base=WarcraftTest.calculate(dwarf).armorExact;
+   WarcraftTime.onCast(stone,dwarf,WarcraftTest.calculate(dwarf),{},'failure');out.stoneFailure=WarcraftTest.calculate(dwarf).armorExact===base;
+   WarcraftTime.onCast(stone,dwarf,WarcraftTest.calculate(dwarf),{},'success');out.stoneArmor=WarcraftTest.calculate(dwarf).armorExact===base+5;
+   const restored=WarcraftTest.validate(JSON.parse(JSON.stringify(dwarf)));delete WarcraftSourceAbilities.byId[stone.id];out.stoneReload=WarcraftTest.calculate(restored).armorExact===base+5;
+   WarcraftTime.endCombat(restored,{minutes:0});out.stoneCombatEnd=WarcraftTest.calculate(restored).armorExact===base&&!WarcraftTime.activeEffects(restored).some(e=>e.key==='time:'+stone.id);
+   WarcraftTime.nextTurn(dwarf);out.stoneExpired=WarcraftTest.calculate(dwarf).armorExact===base;
+   const state1=a('war-fury:2:stan-berserkera'),state2=a('war-arms:2:stan-bitewny');WarcraftTime.onCast(state1,dwarf,{}, {},'success');WarcraftTime.onCast(state2,dwarf,{}, {},'failure');out.stateFailure=!!dwarf.castingTurns.uses['active-state:'+state1.id];WarcraftTime.onCast(state2,dwarf,{}, {},'success');out.stateReplaced=!dwarf.castingTurns.uses['active-state:'+state1.id]&&!!dwarf.castingTurns.uses['active-state:'+state2.id];WarcraftTime.nextTurn(dwarf);out.statePersists=!!dwarf.castingTurns.uses['active-state:'+state2.id];
+   for(const key of ['stoneFailure','stoneArmor','stoneReload','stoneCombatEnd','stoneExpired','stateFailure','stateReplaced','statePersists'])if(!out[key])throw new Error(key);
+   return out;
+ });assert.equal(r.regen,1);assert.equal(r.blocked,1);assert.equal(r.minuteEnergy,11);assert.equal(r.minuteGP,4);assert.equal(r.secondMinuteGP,4);assert.equal(r.tenMinutesGP,0);assert.equal(r.full,true);for(const key of ['enter','lifeIncrease','expiredArmor','shield','normalAlongside','lifeClamped','seed1','seed2','healCast','manualHealing','healingTracked','cleared','healingExpired','noTurnStamina','noRestNoStamina','restStamina','restStaminaCap'])assert.equal(r[key],true,key);assert.equal(r.armorOne,1);assert.equal(r.armorTwo,2);assert.equal(r.seed3,false);
+ await page.locator('[data-character-tab="abilities"]').click();assert.equal(await page.locator('#timePassage h3').textContent(),'Upływ czasu');await page.locator('#passTime').click();await page.locator('#elapsedMinutes').fill('10');await page.locator('#endCombatForm button[type="submit"]').click();assert.equal(await page.locator('#endCombatDialog').evaluate(d=>d.open),false);await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);assert.deepEqual(errors,[]);console.log('PASS: time passage, regeneration, GP thresholds without accumulation, form life, absorbed damage, exceptions, manual healing, combat cleanup and UI');
+ }finally{await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});

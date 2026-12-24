@@ -1,0 +1,28 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {chromium}=require('C:/Users/marku/AppData/Local/Temp/opencode/warcraft-pdf-tools/node_modules/playwright');
+const {createPreview}=require('./preview.cjs');
+(async()=>{const server=createPreview();await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch();try{
+ const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:'+server.address().port+'/');
+ const results=await page.evaluate(()=>{
+  const h=WarcraftTest.fresh();h.className='Mag';h.path='Magiczne Ostrze';h.attrs.AGY.base=60;h.attrs.STR.base=20;h.hands.main.catalogId='sword1';h.hands.main.damageBonus=2;
+  const C=()=>WarcraftTest.calculate(h),one=C(),repeated=C(),saved=JSON.stringify(h);
+  h.hands.off.catalogId='shield';const shield=C();h.hands.off.catalogId='item';const item=C();h.hands.off.catalogId='mace1';h.hands.off.damageBonus=3;const dual=C();
+  h.hands.main=WarcraftWeapons.fresh().main;h.hands.off.catalogId='sword1';h.hands.off.damageBonus=2;const off=C();
+  h.hands.main.catalogId='shield';const offShield=C();h.hands.main.catalogId='none';h.hands.off.catalogId='throwAxe';const thrown=C();
+  h.hands.main.catalogId='sword2';h.hands.off.catalogId='none';const twoHands=C();h.hands.main.catalogId='none';const empty=C();
+  h.hands.main.catalogId='sword1';h.path='';const removed=C();
+  return {one:one.attacks.basic,agy:one.a.AGY,repeat:repeated.attacks.basic,unmutated:!JSON.parse(saved).hands.main.damageParts,shield:shield.attacks.basic,item:item.attacks.basic,dual:dual.attacks.melee,off:off.attacks.basic,offShield:offShield.attacks.basic,thrown:thrown.attacks,twoHands:twoHands.attacks.basic,empty:empty.attacks.basic,removed:removed.attacks.basic};
+ });
+ assert.equal(results.one.damageParts.die,8);assert.equal(results.one.damageParts.attr,'AGY');assert.equal(results.one.damageParts.divisor,15);assert.equal(results.one.damageParts.modifier,Math.floor(results.agy/15+2));assert.deepEqual(results.one,results.repeat);assert.ok(results.unmutated);
+ for(const a of [results.shield,results.item,results.offShield,...results.dual]){assert.equal(a.damageParts.die,6);assert.equal(a.damageParts.attr,'AGY');assert.equal(a.damageParts.divisor,20);}
+ assert.equal(results.dual.length,2);assert.equal(results.off.slot,'off');assert.equal(results.off.damage,results.one.damage);assert.equal(results.off.damageFormula,results.one.damageFormula);
+ assert.equal(results.thrown.basic.damageParts.divisor,15);assert.equal(results.thrown.ranged[0].damageParts.attr,'STR');assert.ok(!results.thrown.ranged[0].baseDamageParts);assert.equal(results.twoHands.damageParts.die,10);assert.equal(results.twoHands.damageParts.attr,'STR');assert.ok(!results.twoHands.baseDamageParts);assert.equal(results.empty.slot,'none');assert.ok(!results.empty.baseDamageParts);assert.equal(results.removed.damageParts.attr,'STR');assert.ok(!results.removed.baseDamageParts);
+ await page.locator('[data-field=className]').selectOption('Mag');await page.locator('#startingEquipmentDialog').getByRole('button',{name:'Później',exact:true}).click();await page.locator('#pathSelect').selectOption('Magiczne Ostrze');
+ await page.locator('[data-character-tab=equipment]').click();await page.locator('#handItems').evaluate(el=>{for(const details of el.querySelectorAll('details'))details.open=true;for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});await page.locator('[data-hand=main][data-hand-field=catalogId]').selectOption('sword1');await page.locator('[data-character-tab=overview]').click();
+ let rows=page.locator('#derived .stat').filter({has:page.locator('.stat-top>span').filter({hasText:'Obrażenia ataku podstawowego'})});assert.equal(await rows.count(),1);assert.match(await rows.first().textContent(),/1d8/);assert.match(await rows.first().textContent(),/AGY\/15/);assert.ok(await rows.locator('.weapon-effect-change').count());assert.equal(await rows.locator('.weapon-effect-change').first().evaluate(el=>getComputedStyle(el).color),'rgb(129, 220, 145)');
+ await page.locator('[data-character-tab=equipment]').click();await page.locator('[data-hand=off][data-hand-field=catalogId]').selectOption('mace1');await page.locator('[data-hand=off][data-hand-field=damageBonus]').fill('3');await page.locator('[data-character-tab=overview]').click();assert.equal(await rows.count(),2);assert.match(await rows.first().textContent(),/AGY\/20/);assert.match(await rows.nth(1).textContent(),/Młot/);
+ await page.locator('[data-character-tab=equipment]').click();await page.locator('[data-hand=off][data-hand-field=damageBonus]').fill('0');await page.locator('[data-character-tab=overview]').click();assert.equal(await rows.count(),1,'Identyczne obrażenia nie są dublowane');
+ await page.locator('[data-character-tab=equipment]').click();await page.locator('[data-hand=off][data-hand-field=catalogId]').selectOption('none');await page.locator('[data-character-tab=overview]').click();assert.equal(await rows.count(),1);assert.match(await rows.first().textContent(),/1d8/);
+ await page.reload();assert.match(await rows.first().textContent(),/AGY\/15/);await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);console.log('PASS: one-handed passive damage, either hand, empty/shield/item/dual/two-hand/thrown variants, green changes, distinct second weapon, persistence and mobile');
+ }finally{await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});

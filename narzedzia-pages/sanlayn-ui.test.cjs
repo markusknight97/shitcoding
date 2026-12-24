@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {chromium}=require('C:/Users/marku/AppData/Local/Temp/opencode/warcraft-pdf-tools/node_modules/playwright');
+const {createPreview}=require('./preview.cjs');
+(async()=>{const server=createPreview();await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch();try{
+ const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:'+server.address().port+'/');
+ await page.evaluate(()=>{const h=WarcraftTest.fresh();h.race='Nieumarli';h.subrace='San’layn';h.className='Mag';h.startingEquipmentClass='Mag';h.current.hp=WarcraftTest.calculate(h).stats.hp;localStorage.setItem('warcraft-rpg-10.1-local-v1',JSON.stringify({version:1,heroes:[h],selected:h.id}));});await page.reload();await page.locator('[data-character-tab=abilities]').click();await page.locator('#nextCastingTurn').waitFor();
+ await page.evaluate(()=>{const el=document.getElementById('current-hp');el.value='1';el.dispatchEvent(new Event('input',{bubbles:true}));});assert.equal(await page.locator('#racialSanlaynDialog').count(),0);assert.match(await page.locator('#combatEffectsList').textContent(),/Nieczysta Regeneracja/);
+ await page.locator('#nextCastingTurn').click();await page.locator('#racialSanlaynDialog').waitFor();assert.equal(await page.locator('#racialSanlaynDialog input').getAttribute('max'),'4');await page.locator('#racialSanlaynDialog button[value=cancel]').click();await page.locator('#racialSanlaynDialog').waitFor({state:'detached'});
+ await page.locator('#nextCastingTurn').click();assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('warcraft-rpg-10.1-local-v1')).heroes[0].castingTurns.turn),2);assert.equal(await page.locator('#racialSanlaynDialog').count(),0);
+ await page.reload();await page.locator('#racialSanlaynDialog').waitFor();await page.locator('#racialSanlaynDialog input').fill('2');await page.locator('#racialSanlaynDialog button[value=apply]').click();await page.waitForFunction(()=>{const h=JSON.parse(localStorage.getItem('warcraft-rpg-10.1-local-v1')).heroes[0];return h.current.hp===3&&h.racialChapter.sanPending===0;});
+ await page.locator('[data-character-tab=abilities]').click();for(let i=0;i<3;i++){await page.locator('#nextCastingTurn').click();await page.locator('#racialSanlaynDialog').waitFor();await page.locator('#racialSanlaynDialog button[value=manual]').click();await page.locator('#racialSanlaynDialog').waitFor({state:'detached'});}
+ await page.waitForFunction(()=>{const h=JSON.parse(localStorage.getItem('warcraft-rpg-10.1-local-v1')).heroes[0];return h.racialChapter.sanLeft===0&&h.racialChapter.sanPending===0;});assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('warcraft-rpg-10.1-local-v1')).heroes[0].current.hp),3);assert.deepEqual(errors,[]);
+ console.log('PASS: Sanlayn trigger, four turn popups, defer/block/reload, actual die healing, manual settlement without duplication');
+}finally{await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});

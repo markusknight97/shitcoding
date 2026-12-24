@@ -1,0 +1,58 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url');
+const path=require('node:path');
+const {chromium}=require('C:/Users/marku/AppData/Local/Temp/opencode/warcraft-pdf-tools/node_modules/playwright');
+const {createPreview}=require('./preview.cjs');
+(async()=>{const server=createPreview();await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch();try{
+ for(const url of [pathToFileURL(path.resolve(__dirname,'../index.html')).href,'http://127.0.0.1:'+server.address().port+'/']){
+  const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(url);
+  const scripts=await page.locator('script[src]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('src')));
+  assert.ok(scripts.indexOf('balans.js')<scripts.indexOf('uklad.js'));
+  assert.ok(scripts.indexOf('uklad.js')<scripts.indexOf('podrecznik.js'));
+  assert.equal(await page.locator('#heroLayout').getAttribute('class'),'character-pages');
+  assert.equal(await page.locator('#abilityList').textContent(),'');
+  await page.evaluate(()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close()));
+   await page.locator('[data-character-tab=abilities]').click();
+   await page.locator('#character-abilities').waitFor({state:'visible'});
+   await page.locator('#tabLoading').waitFor({state:'hidden'});
+   await page.evaluate(()=>{document.querySelector('#tabLoading').hidden=false;});
+   assert.equal(await page.locator('#tabLoading').evaluate(el=>getComputedStyle(el).opacity),'0','Brak zasłony przed upływem 0,5 s');
+   await page.waitForTimeout(600);
+   assert.equal(await page.locator('#tabLoading').evaluate(el=>getComputedStyle(el).opacity),'1','Zasłona widoczna po upływie 0,5 s');
+   await page.evaluate(()=>{document.querySelector('#tabLoading').hidden=true;});
+   assert.equal(await page.locator('#abilityCatalog').evaluate(el=>el.open),false);
+   const talents=page.locator('#talentsCard');
+   assert.equal(await talents.evaluate(el=>el.open),true);
+   await talents.locator('> summary').click();
+   assert.equal(await page.locator('#talentChoices').isVisible(),false);
+   assert.equal(await talents.locator('> summary').evaluate(el=>getComputedStyle(el).color),'rgb(255, 255, 255)');
+   await talents.locator('> summary').click();
+   assert.equal(await page.locator('#talentChoices').isVisible(),true);
+   assert.ok(await page.locator('#abilityCatalog > summary').evaluate(el=>{const style=getComputedStyle(el),heading=getComputedStyle(document.querySelector('#character-abilities h2'));return style.color==='rgb(255, 255, 255)'&&style.fontSize===heading.fontSize&&style.fontFamily===heading.fontFamily;}),'Biały nagłówek katalogu zachowuje typografię nagłówka sekcji');
+   assert.equal(await page.locator('#abilityList').textContent(),'','Katalog nie jest budowany przy wejściu w Zdolności');
+   assert.equal(await page.locator('#abilityBook option').count(),0,'Filtry katalogu również są odroczone');
+   await page.locator('#abilityCatalog > summary').click();
+   await page.waitForFunction(()=>document.querySelector('#abilityList .ability-row'));
+   assert.ok((await page.locator('#abilityList').textContent()).length>0);
+   assert.ok(await page.locator('#abilityList [data-lazy-ability]').count(),'Zwinięte opisy nie są renderowane');
+   const firstDescription=page.locator('#abilityList details[data-ability-details]').first();
+   await firstDescription.locator('summary').evaluate(el=>el.click());
+   assert.equal(await firstDescription.locator('[data-lazy-ability]').count(),0);
+   assert.ok((await firstDescription.textContent()).length>30,'Opis powstaje przy rozwinięciu');
+   await firstDescription.locator('summary').evaluate(el=>el.click());
+   assert.ok(await page.evaluate(()=>{const h=WarcraftTest.fresh(),c=WarcraftTest.calculate(h),A=WarcraftAbilities;let cached=false;A.withRenderSnapshot(h,c,()=>{cached=A.state(h,c)===A.state(h,c);});const fresh=A.state(h,c)!==A.state(h,c);try{A.withRenderSnapshot(h,c,()=>{throw Error('test');});}catch{}return cached&&fresh&&A.state(h,c)!==A.state(h,c);}), 'Migawka wygasa po renderze, również po wyjątku');
+  await page.locator('[data-character-tab=overview]').click();
+  await page.locator('[data-field=name]').fill('Odświeżona postać');
+  // Ukryty katalog nie jest przebudowywany podczas edycji innej zakładki.
+  await page.evaluate(()=>{window.startupRow=document.querySelector('#abilityList').firstElementChild;});
+  await page.locator('[data-field=name]').fill('Druga zmiana');
+  assert.ok(await page.evaluate(()=>window.startupRow===document.querySelector('#abilityList').firstElementChild));
+   await page.locator('[data-character-tab=abilities]').click();
+   await page.locator('#character-abilities').waitFor({state:'visible'});
+   await page.locator('#tabLoading').waitFor({state:'hidden'});
+  assert.ok(await page.evaluate(()=>window.startupRow!==document.querySelector('#abilityList').firstElementChild));
+  assert.deepEqual(errors,[]);await page.close();
+ }
+ console.log('PASS: early layout, lazy ability catalog and refresh after hidden edits, file:// and HTTP');
+}finally{await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});
