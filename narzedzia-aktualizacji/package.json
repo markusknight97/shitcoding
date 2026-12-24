@@ -1,0 +1,10 @@
+{
+  "name":"warcraft-rpg-update-tools",
+  "private":true,
+  "version":"1.0.0",
+  "description":"Narzędzia deweloperskie; aplikacja nie wymaga Node ani instalacji.",
+  "scripts":{"test":"node --test test.cjs"},
+  "dependencies":{"pdfjs-dist":"5.4.296"},
+  "devDependencies":{"playwright":"1.64.1"},
+  "engines":{"node":">=22"}
+}
