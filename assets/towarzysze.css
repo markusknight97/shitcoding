@@ -1,0 +1,39 @@
+.combat-event-menu{display:flex;flex-wrap:wrap;align-items:center;gap:4px;width:100%;margin-top:8px}
+.combat-event-menu>span{font-size:.8rem;color:var(--muted)}
+.combat-event-menu button{font-size:.78rem;padding:4px 7px;min-height:30px;line-height:1.2}
+.combat-event-menu small{flex-basis:100%;font-size:.78rem}
+.companion-card{margin-top:12px;min-width:0}
+.companion-card .fields{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.companion-source{white-space:pre-wrap;font-size:.88rem;overflow-wrap:anywhere;line-height:1.5}
+.companion-statline{line-height:1.6}
+.companion-card [data-companion-edit],.companion-card [data-companion-damage]{color:#72b7ff}
+.companion-card [data-companion-value],.companion-card [data-companion-formula]{color:#72b7ff}
+.companion-source ul{white-space:normal;margin:8px 0;padding-left:24px;list-style:disc}
+.companion-source li{margin:7px 0;white-space:normal}
+.companion-source-lines{white-space:pre-wrap}
+.companion-editor>summary{color:var(--gold);font-weight:600}
+.companion-editor input{min-width:0;width:100%}
+.companion-editor input[type=checkbox]{width:auto}
+#greenAspectDialog{max-width:680px}
+#greenAspectDialog .dialog-actions{flex-direction:column;align-items:stretch}
+.companion-attributes{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,72px));gap:5px;margin:10px 0}
+.companion-attributes>span{display:flex;flex-direction:column;align-items:center;padding:5px;border:1px solid var(--gold);border-radius:5px;background:rgba(0,0,0,.18)}
+.companion-attributes b{font-size:.8rem;color:var(--muted)}
+.companion-attributes strong{font-size:1.1rem}
+.companion-source-attributes{grid-template-columns:repeat(auto-fit,minmax(85px,110px))}
+.companion-source-attributes small{text-align:center;overflow-wrap:anywhere;color:var(--muted)}
+.companion-attribute-editor{margin:14px 0;padding:12px;border:1px solid var(--gold);border-radius:5px}
+.companion-field-reset{align-self:flex-start;padding:2px 9px;min-height:28px;margin-top:3px}
+#quickResourceDialog form{display:flex;flex-wrap:wrap;gap:12px;max-width:320px}
+#quickResourceDialog h3,#quickResourceDialog input{flex-basis:100%;min-width:0}
+.talent-task{margin:8px 0;padding:8px;border-left:2px solid #81dc91}
+.talent-task small{display:block}
+.grimoire-controls{min-width:0;margin-bottom:12px}
+.grimoire-controls select[multiple]{width:100%;max-width:100%;min-width:0}
+.grimoire-controls .fields,#possessionDialog .fields{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.grimoire-spell{margin:8px 0;min-width:0}
+.grimoire-spell:not([hidden]){display:block}
+.grimoire-spell[hidden]{display:none!important}
+#possessionDialog{max-height:90vh;overflow:auto;width:min(800px,94vw)}
+@media(max-width:600px){.combat-event-menu button{min-height:36px}.companion-card .fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.combat-event-menu,.companion-card button{display:none}.companion-source{white-space:pre-wrap}}

@@ -1,0 +1,12 @@
+/* Formatowanie biblioteki; zapisane osobno od stylów karty postaci. */
+#pageText.formatted-book{white-space:normal;line-height:1.85}
+#pageText.formatted-book p{margin:0;min-height:1em}
+#pageText.formatted-book h3{margin:2.1em 0 .8em;font:700 1.55em/1.4 Georgia,serif;color:var(--gold);padding-top:.4em;border-top:1px solid var(--border)}
+#pageText.formatted-book h4{margin:1.8em 0 .65em;font:700 1.15em/1.5 'Segoe UI',sans-serif;color:var(--text)}
+#pageText.formatted-book>:first-child{margin-top:.6em;border-top:0;padding-top:0}
+#pageText.formatted-book strong{font-weight:700;color:#f5f0e3}
+#pageText.formatted-book ul{margin:.7em 0 1em;padding-left:1.65em;list-style:disc outside}
+#pageText.formatted-book li{display:list-item;padding-left:.3em;margin:.5em 0;line-height:1.85}
+#pageText.formatted-book li::marker{color:var(--gold);font-size:1em}
+#pageText.formatted-book mark{padding:0 .05em}
+@media(max-width:720px){#pageText.formatted-book h3{font-size:1.35em}#pageText.formatted-book ul{padding-left:1.3em}}

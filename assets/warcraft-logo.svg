@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" role="img" aria-label="Warcraft RPG">
+ <defs><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff2bb"/><stop offset=".45" stop-color="#d8b571"/><stop offset="1" stop-color="#98702e"/></linearGradient></defs>
+ <path d="M20 76h320M40 85h280" stroke="#75603d" fill="none"/>
+ <text x="180" y="62" text-anchor="middle" textLength="330" lengthAdjust="spacingAndGlyphs" font-family="Georgia,serif" font-size="48" font-weight="bold" fill="url(#gold)" stroke="#634820" stroke-width="1" paint-order="stroke">WARCRAFT RPG</text>
+</svg>

@@ -1,0 +1,17 @@
+#startupScreen{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;background:#10191f;color:#d8b571;text-align:center;opacity:1;transition:opacity .18s ease}
+#startupScreen.is-ready{opacity:0;pointer-events:none}
+#startupScreen p{margin:0;font:14px/1.5 Georgia,"Times New Roman",serif}
+.startup-logo{position:relative;isolation:isolate;width:245px;max-width:75vw;height:190px;animation:startup-appear .65s ease-out both}
+.startup-logo::before{content:"";position:absolute;inset:0 29px;border-radius:50%;background:linear-gradient(#07101b30,#07101b90),url("Logo Warcraft.jpg") center/cover no-repeat;z-index:-1;box-shadow:0 2px 20px #0007}
+.startup-logo img{position:absolute;top:49px;left:0;width:100%;height:auto;filter:drop-shadow(0 2px 2px #000)}
+.startup-logo span{position:absolute;top:118px;left:0;right:0;font:bold 44px/1 Georgia,"Times New Roman",serif;letter-spacing:5px;color:#ffd51a;-webkit-text-stroke:.5px #a56100;text-shadow:-1px -1px 0 #fff59a,1px 1px 0 #df8700,2px 2px 0 #914000,3px 3px 2px #000;filter:saturate(1.45)}
+@keyframes startup-appear{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.startup-logo{animation:none}#startupScreen{transition:none}}
+@media print{#startupScreen{display:none!important}}
+#tabLoading{position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;gap:12px;background:#10191fe8;color:#d8b571;font:18px Georgia,serif;pointer-events:none;will-change:opacity;animation:tab-loading-reveal 1ms step-end .5s both}
+@keyframes tab-loading-reveal{from{opacity:0}to{opacity:1}}
+#tabLoading[hidden]{display:none}
+#tabLoading span{width:26px;height:26px;border:3px solid #d8b57144;border-top-color:#d8b571;border-radius:50%;animation:tab-loading-spin .8s linear infinite}
+@keyframes tab-loading-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#tabLoading span{animation:none}}
+@media print{#tabLoading{display:none!important}}

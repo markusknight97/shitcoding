@@ -1,0 +1,189 @@
+/* Lekka warstwa UI: bez fontów, bibliotek i animowanych grafik. */
+#nagaSneaking{display:inline-flex;align-items:center;gap:4px;width:auto;margin:0 0 0 8px;font-size:12px;vertical-align:middle}
+#nagaSneaking input{width:auto;margin:0}
+button,.button,summary{transition:background-color .14s ease,border-color .14s ease,color .14s ease}
+#abilityCatalog>summary,#talentsCard>summary,#bookPoolsDisclosure>summary{font:22px/1.35 Georgia,serif;color:#fff;cursor:pointer}
+#abilityCatalog[open]>summary,#talentsCard[open]>summary,#bookPoolsDisclosure[open]>summary{margin-bottom:15px}
+.ui-compact #abilityCatalog>summary,.ui-compact #talentsCard>summary,.ui-compact #bookPoolsDisclosure>summary{font-size:20px;line-height:1.25}
+.ui-compact #abilityCatalog[open]>summary,.ui-compact #talentsCard[open]>summary,.ui-compact #bookPoolsDisclosure[open]>summary{margin-bottom:9px}
+.character-page:not([hidden]),dialog[open]{animation:ui-appear .15s ease-out}
+@keyframes ui-appear{from{opacity:.75;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+#combatBar{position:sticky;top:0;z-index:35;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#182226f5;border:1px solid #665b3b;border-radius:9px;padding:10px 14px;margin:0 0 22px;box-shadow:0 5px 15px #0003}
+#combatResources,.combat-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}#combatResources button{font-variant-numeric:tabular-nums;font-size:13px;padding:7px 10px;background:transparent}.combat-actions button{padding:8px 12px;font-size:12px}#combatTurn{font-size:12px;color:var(--gold);margin-right:7px}
+#combatBar[hidden]{display:none}#combatResources{flex:1 1 360px;min-width:0;max-width:100%;max-height:112px;overflow-y:auto}#combatResources button{max-width:100%;overflow-wrap:anywhere;text-align:left}.combat-actions{flex-shrink:0}
+.character-tabs{margin-bottom:9px}#compactView{display:block;margin:0 0 10px auto;padding:5px 10px;font-size:11px}#compactView[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.owned-primary-card>.owned-abilities{margin-top:0;border-top:0;padding-top:0}.owned-primary-card>.owned-abilities>h3{font:26px/1.3 Georgia,serif;color:var(--gold);margin-top:0}.owned-primary-card>.owned-abilities>p{max-width:850px}.owned-primary-card .owned-ability-toolbar{display:block}.owned-primary-card .owned-ability-tabs{margin-bottom:14px}.owned-primary-card .owned-casting-controls{max-width:none;text-align:left;border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:15px}.owned-casting-controls h3{font-size:14px;margin:0 0 8px}.owned-casting-controls>.casting-help{margin:8px 0 12px;padding:0;border:0}.end-combat-secondary{margin-left:20px;border-color:#785d47;color:#e1b99a}
+.owned-search-tools,.inventory-search-tools{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:18px 0}.owned-search-tools>label:first-child,.inventory-search-tools>label:first-child{flex:1;min-width:180px}.favorite-filter{display:flex;align-items:center;gap:7px;padding-bottom:10px}.favorite-filter input{width:auto;margin:0}.owned-search-tools>small,.inventory-search-tools>small{flex-basis:100%;color:var(--muted);font-size:11px}
+.favorite-ability{padding:0 7px 0 0;background:transparent;border:0;color:var(--muted);font-size:21px;vertical-align:middle}.favorite-ability[aria-pressed=true]{color:var(--gold)}
+.ability-row .hint-target{font-size:16px;line-height:1.5}.ability-quick-info{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.ability-quick-info>span{border:1px solid var(--border);border-radius:5px;padding:4px 7px;font-size:11px;color:#d6ded9;background:#ffffff04}.ability-quick-info .cooldown-badge{border-color:#8e7545;color:#efcf82}.cast-button-pair [data-cast-outcome=failure]{background:#3a2925;color:#f0c2b2;border-color:#825746}.cast-button-pair [data-cast-outcome=failure]:hover{background:#51352e}.cast-button-pair [data-cast-outcome=success]{border-color:#a3a36c}.ability-row .ability-description>summary{font-size:12px}.ability-row [data-cast-ability]{min-height:40px}
+.combat-effects{border:1px solid #42544a;border-radius:8px;padding:12px 14px;margin:12px 0 18px;background:#94c6b205}.combat-effects>summary{font-size:13px;font-weight:600}.combat-effects ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;list-style:none;padding:0;margin:12px 0}.combat-effects li{border-left:2px solid var(--accent);padding:7px 10px;background:#ffffff03;font-size:12px}.combat-effects li>b,.combat-effects li>span,.combat-effects li>small{display:block}.combat-effects li>b{color:var(--accent)}.combat-effects li>small,.combat-effects>small{font-size:10px;color:var(--muted)}
+.ui-compact .card{padding:18px;margin-bottom:16px}.ui-compact .fields{gap:10px}.ui-compact .stat{padding:7px 0}.ui-compact .ability-row{padding:10px 0}.ui-compact .resource{padding:8px}.ui-compact .ability-quick-info{margin:5px 0}.ui-compact .inventory-item{padding:10px;margin-top:9px}
+.rule-tooltip.is-pinned{border-width:2px;box-shadow:0 15px 45px #000b}.tooltip-close{float:right;font-size:12px;padding:5px 9px;margin:0 0 8px 10px}
+.owned-primary-card .owned-casting-controls{display:block;margin-left:0}.time-action-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0}.owned-primary-card .time-action-row #nextCastingTurn{margin-left:0}.owned-casting-controls .regeneration-control{display:flex;align-items:flex-start;gap:8px;font-size:11px;margin:10px 0}.regeneration-control input{width:auto;margin:3px 0 0;flex-shrink:0}.owned-primary-card .owned-casting-controls>p{text-align:left}
+@media(max-width:720px){.character-tabs{position:static}#combatBar{padding:8px;gap:6px;top:0}#combatResources{gap:3px}#combatResources button{font-size:11px;padding:5px 6px}.combat-actions{width:100%;justify-content:flex-end}.combat-actions button{min-height:36px;padding:6px 10px}#combatTurn{margin-right:auto}.owned-search-tools .favorite-filter{padding-bottom:0}.combat-effects ul{grid-template-columns:1fr}.end-combat-secondary{margin-left:12px}.owned-primary-card .owned-casting-controls{padding:10px}.rule-tooltip.is-pinned{left:10px!important;top:10vh!important;max-height:78vh}.ui-compact .card{padding:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{#combatBar,#compactView,.favorite-ability,.owned-search-tools,.inventory-search-tools,.tooltip-close{display:none!important}}
+@media(max-width:720px){#combatResources{flex-basis:100%;max-height:78px}}
+/* Tryb gęsty: zmiana układu i skali, nie tylko drobne zmniejszenie marginesów. */
+.ui-compact{font-size:14px;line-height:1.45}
+.ui-compact main{padding-right:24px}.ui-compact.menu-collapsed main{padding-left:36px}
+.ui-compact header{min-height:65px;padding:8px 0;gap:10px}
+.ui-compact header .header-brand .brand-art{width:100px;height:64px}
+.ui-compact header .header-brand .brand-wordmark{top:12px}
+.ui-compact header .header-brand .brand-rpg{top:40px;font-size:17px;letter-spacing:2px}
+.ui-compact .header-brand small{font-size:10px}
+.ui-compact .top-roster{gap:5px}.ui-compact .top-roster button{font-size:11px;padding:6px 8px}
+.ui-compact .card{padding:10px 12px;margin-bottom:10px;border-radius:6px}
+.ui-compact .section-title{gap:8px;margin-bottom:9px}
+.ui-compact h2,.ui-compact .owned-primary-card>.owned-abilities>h3{font-size:20px;line-height:1.25;margin-bottom:9px}
+.ui-compact h3{font-size:16px;margin:10px 0 7px}
+.ui-compact .card p{margin-top:6px;margin-bottom:8px}
+.ui-compact .muted{font-size:12px;line-height:1.45}
+.ui-compact .fields,.ui-compact .fields.three{gap:7px 10px}
+.ui-compact input,.ui-compact select,.ui-compact textarea{padding:5px 7px;margin-top:3px}
+.ui-compact input[type=checkbox]{padding:0}
+.ui-compact button,.ui-compact .button{padding:6px 9px}
+.ui-compact details{margin-top:9px;padding-top:7px}
+.ui-compact details .fields{margin-top:9px}
+.ui-compact .character-tabs{margin-top:10px;padding-bottom:7px;gap:5px}
+.ui-compact .character-tabs button{font-size:12px;padding:7px 10px}
+.ui-compact #compactView{margin-bottom:6px;padding:4px 8px}
+.ui-compact #combatBar{padding:6px 9px;margin-bottom:10px;gap:6px}
+.ui-compact #combatResources button{padding:4px 7px;font-size:12px}
+.ui-compact .resources{gap:5px;margin:10px 0}
+.ui-compact .resource{padding:6px 8px;border-radius:5px}
+.ui-compact .resource input{width:70px;padding:3px 5px}
+.ui-compact .stat{padding:5px 0}.ui-compact .stat-top{font-size:12px}
+.ui-compact .formula{margin-top:2px;line-height:1.4}
+.ui-compact #summaryName{font-size:23px;margin-bottom:3px}
+.ui-compact .summary-layout,.ui-compact .hero-summary-columns{gap:12px}
+.ui-compact .defenses{gap:7px;margin-top:9px}.ui-compact .defense-value{padding:6px}.ui-compact .defense-value b{font-size:23px}
+.ui-compact #damageBtn{padding:9px;margin-top:10px;font-size:14px}
+.ui-compact table{font-size:12px}.ui-compact th,.ui-compact td{padding:4px 5px}
+.ui-compact .skills-table td:last-child{font-size:12px}.ui-compact .skill-rank{font-size:15px}
+.ui-compact .skill-group{margin-top:14px}.ui-compact .skill-group h3{font-size:19px;margin-bottom:8px}
+.ui-compact .armor-piece{padding:9px;margin-top:9px}.ui-compact .armor-piece .fields{margin-top:9px}
+.ui-compact .armor-attributes{gap:6px;margin-top:9px}
+.ui-compact .inventory-item{padding:8px 10px;margin-top:6px}
+.ui-compact .coin{padding:9px}.ui-compact .coin b{font-size:24px}.ui-compact .coin-grid{gap:8px;margin:10px 0}
+.ui-compact .owned-primary-card .owned-casting-controls{padding:8px 10px;margin-bottom:8px}
+.ui-compact .owned-primary-card .owned-ability-tabs{gap:5px;margin-bottom:8px}
+.ui-compact .time-action-row{margin:6px 0;gap:6px}
+.ui-compact .owned-search-tools,.ui-compact .inventory-search-tools{margin:9px 0;gap:6px 10px}
+.ui-compact .favorite-filter{padding-bottom:5px}
+.ui-compact .combat-effects{padding:7px 10px;margin:8px 0}
+.ui-compact .combat-effects ul{gap:5px;margin:7px 0}.ui-compact .combat-effects li{padding:5px 7px}
+.ui-compact .ability-row{padding:8px;min-width:0;border:1px solid var(--border);border-radius:5px}
+.ui-compact .ability-row .hint-target{font-size:14px;line-height:1.35}
+.ui-compact .ability-quick-info{gap:4px;margin:5px 0}.ui-compact .ability-quick-info>span{padding:2px 5px}
+.ui-compact .ability-row [data-cast-ability]{min-height:32px;font-size:12px;padding:6px 9px}
+.ui-compact .ability-row .ability-description{margin-top:6px;padding-top:6px}
+.ui-compact .ability-row .ability-description>summary{font-size:12px}
+@media(min-width:1100px){
+ .ui-compact #ownedAbilityList>[role=tabpanel]:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .ui-compact #ownedAbilityList>[role=tabpanel]>p{grid-column:1/-1}
+ .ui-compact #ownedAbilityList .ability-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,auto);align-items:start;gap:6px;margin:0}
+ .ui-compact #ownedAbilityList .ability-row>div{min-width:0;max-width:100%}
+ .ui-compact #ownedAbilityList .ability-row>div:nth-child(2){text-align:left;align-items:flex-start}
+ .ui-compact #ownedAbilityList .cast-button-pair{justify-content:flex-start;flex-wrap:wrap}
+}
+@media(max-width:720px){
+ .ui-compact main,.ui-compact.menu-collapsed main{padding-right:12px;padding-left:30px}
+ .ui-compact .card{padding:9px;margin-bottom:8px}
+ .ui-compact .ability-row{padding:7px 0;border-width:0 0 1px;border-radius:0}
+ .ui-compact .ability-row [data-cast-ability],.ui-compact .combat-actions button{min-height:40px}
+ .ui-compact .character-tabs button{min-height:40px;padding:7px 9px}
+ .ui-compact .favorite-ability{min-width:36px;min-height:40px;font-size:20px}
+ .ui-compact #combatResources button{font-size:11px;min-height:32px;padding:4px 6px}
+ .ui-compact .favorite-filter{min-height:40px;padding-bottom:0}
+}
+.character-navigation{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);margin:18px 0 12px}
+.character-navigation .character-tabs{flex:1;min-width:0;margin:0;border:0;padding:8px 0;flex-wrap:wrap}
+.character-navigation #compactView{flex-shrink:0;margin:0 0 0 auto}
+.ui-compact .character-navigation{margin:9px 0 8px;gap:8px}
+.ui-compact .character-navigation .character-tabs{margin:0;padding:5px 0}
+.ui-compact .character-navigation #compactView{margin:0 0 0 auto}
+#menuToggle{display:flex;align-items:center;justify-content:center;padding:0;line-height:1;font-size:22px}
+#menuToggle .menu-help-icon{display:block;line-height:1;font-family:Georgia,serif}
+#menuToggle:focus-visible .menu-section-label{visibility:visible;opacity:1}
+.character-actions-menu{position:relative;margin:0;padding:0;border:0;flex-shrink:0}
+.character-actions-menu>summary{list-style:none;border:1px solid var(--gold);border-radius:6px;padding:9px 12px;color:var(--gold);white-space:nowrap;font-size:12px}
+.character-actions-menu>summary::-webkit-details-marker{display:none}.character-actions-menu>summary::after{content:' ▾'}.character-actions-menu[open]>summary{background:#30372c}
+.character-actions-popup{position:absolute;top:calc(100% + 7px);left:0;z-index:80;width:min(420px,calc(100vw - 56px));background:var(--panel);border:1px solid var(--gold);border-radius:8px;padding:14px;box-shadow:0 12px 30px #0009}
+.character-actions-popup h3{font-size:16px;margin:0 0 10px;color:var(--gold)}
+#characterActionChoices{max-height:240px;overflow-y:auto;margin-bottom:9px}
+.top-roster .character-action-choice{display:flex;align-items:center;gap:9px;min-width:0;max-width:none;flex:none;padding:7px 3px;margin:0;border-bottom:1px solid var(--border);cursor:pointer}
+.character-action-choice input{width:auto;margin:0;flex-shrink:0}.character-action-choice span{min-width:0;overflow-wrap:anywhere}.character-action-choice b,.character-action-choice small{display:block}.character-action-choice small,#characterActionCount{font-size:11px;color:var(--muted)}
+.character-batch-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.character-create-action{border-top:1px solid var(--border);margin-top:12px;padding-top:12px}.character-actions-popup button:disabled{opacity:.45;cursor:not-allowed}
+.ui-compact .character-actions-menu{margin:0;padding:0}.ui-compact .character-actions-menu>summary{padding:6px 9px}.ui-compact .character-actions-popup{padding:10px}
+@media(max-width:720px){.character-actions-menu>summary{min-height:40px;display:flex;align-items:center}.character-actions-popup button{min-height:40px}.top-roster .character-action-choice{min-height:40px}}
+@media(max-width:720px){.character-navigation{gap:6px}.character-navigation #compactView{max-width:112px;white-space:normal;min-height:40px}.character-navigation .character-tabs{overflow:visible}}
+.character-picker{flex:1;min-width:0;max-width:100%}#characterPickerLabel{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.character-picker .character-actions-menu{min-width:0;width:100%}.character-picker .character-actions-menu>summary{display:flex;align-items:center;position:relative;padding-right:28px;min-width:0;min-height:40px}
+#characterPickerName{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.character-picker .character-actions-menu>summary::after{position:absolute;right:10px;top:50%;transform:translateY(-50%)}
+.character-picker .character-actions-popup{width:100%;min-width:0;box-sizing:border-box}.character-actions-popup>p{font-size:11px;line-height:1.5;margin:0 0 10px}
+.top-roster .character-switch{display:block;flex:1;min-width:0;max-width:100%;margin:0;padding:6px 7px;text-align:left;white-space:normal;background:transparent;border-color:transparent;color:var(--text)}
+.character-switch span{display:block}.character-switch b{font-size:12px}.character-switch:hover,.character-current .character-switch{background:#30372c;border-color:#665b3b}.character-current .character-switch b{color:var(--gold)}
+@media(max-width:800px){.character-picker{flex-basis:100%}.character-picker .character-actions-popup{width:100%}}
+/* Ręczne korekty odróżniamy od zielonych premii automatycznych. */
+.attribute-auto-other { text-align: center; min-width: 110px; }
+.owned-primary-card .owned-search-tools { margin: 8px 0; gap: 6px 10px; }
+.owned-primary-card #abilityCastStatus { margin: 6px 0; font-size: 13px; }
+.owned-primary-card #abilityCastStatus:empty { display: none; }
+.owned-primary-card .combat-effects { margin: 6px 0 10px; }
+table:has(> #attributes) th small { display: block; }
+.attribute-auto-other .skill-source { max-width: 175px; white-space: normal; font-weight: normal; }
+#reactionTotal { font-size: inherit; color: var(--gold) !important; }
+.summary-manual-value,
+.summary-manual-value .weapon-effect-change,
+.summary-manual-value .ability-effect-change { color: #72b7ff !important; }
+.summary-edit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0 4px;
+  margin-left: 4px;
+  font-size: 15px;
+  line-height: 1;
+  vertical-align: middle;
+}
+.summary-edit-button:focus-visible { outline: 2px solid #72b7ff; outline-offset: 2px; }
+@media (pointer: coarse) {
+  .summary-edit-button { min-width: 40px; min-height: 40px; }
+  #derived > [data-summary-key] { padding-bottom: 44px; }
+}
+@media print { .summary-edit-button { display: none !important; } }
+[data-rarity=magic]{color:#79ce83!important}[data-rarity=artifact]{color:#72b7ff!important}[data-rarity=relic]{color:#bd8aef!important}
+.ability-details-toggle{display:inline-block;background:transparent;border:0;color:var(--gold);font-size:16px;padding:0 8px 0 0;vertical-align:middle;cursor:pointer}.ability-description.has-name-toggle>summary{display:none}.ability-row .favorite-ability{padding:0 0 0 7px}
+.ability-row .ability-description.has-name-toggle:not([open]){display:none}
+
+/* Święty pośpiech — wyróżniona nota (str. 304). */
+.ability-passive-highlight,
+.ability-passive-highlight .ability-description-text{color:#81dc91;font-weight:800;}
+@media print{.ability-passive-highlight,.ability-passive-highlight .ability-description-text{color:#17672b}}
+
+/* Krzyżyk anulowania w okienku Energii z pustki. */
+.void-payment-close{position:absolute;top:8px;right:8px;width:30px;height:30px;padding:0;font-size:18px;line-height:1;border:1px solid var(--border);border-radius:4px;background:#1c221b;color:var(--text);cursor:pointer}
+.void-payment-close:hover{color:var(--gold);border-color:#665b3b}
+form:has(>.void-payment-close){position:relative}
+#bardControls>label{display:inline-flex;align-items:center;gap:7px;margin:0;padding:3px 0;min-height:28px;font-size:13px;line-height:1.3;cursor:pointer}
+#bardControls #bardInstrument{width:16px;min-width:16px;max-width:16px;height:16px;min-height:16px;flex:0 0 16px;margin:0;padding:0;accent-color:var(--gold)}
+/* Kompaktowe warunki otoczenia i kontrolki ksiąg. */
+.class-environment{display:flex;flex-wrap:wrap;gap:.25rem .7rem;margin:.3rem 0}
+.class-environment[hidden]{display:none}
+.class-inline-check,#endCombatForm label:has(#startNewDay),label:has(>#energyRegenerationBlocked){display:inline-flex!important;flex-direction:row!important;align-items:center;gap:.35rem;width:auto;max-width:100%;font-size:.85rem}
+.class-inline-check input[type=checkbox],#startNewDay,#energyRegenerationBlocked{width:auto!important;min-width:0;flex:0 0 auto;margin:0}
+.class-compact-retry{display:inline-block;font-size:.72rem;padding:.1rem .25rem;margin-left:.3rem;min-height:0;white-space:nowrap}
+.class-ability-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.4rem 0}
+.class-ability-controls label{max-width:100%}
+.class-book-dialog{max-width:min(36rem,94vw)}
+.class-book-dialog .class-inline-check{display:flex!important;margin:.4rem 0}
+#classBoozePanel input{max-width:9rem}
+.time-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; }
+.owned-casting-controls .time-heading h3 { margin: 0; }
+#classDayNight { margin: 0; }
+#classDayNight[hidden] { display: none; }
