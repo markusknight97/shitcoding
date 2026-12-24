@@ -1,0 +1,34 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {chromium}=require('C:/Users/marku/AppData/Local/Temp/opencode/warcraft-pdf-tools/node_modules/playwright');
+const {createPreview}=require('./preview.cjs');
+(async()=>{const server=createPreview();await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch();try{
+ const page=await browser.newPage();await page.goto('http://127.0.0.1:'+server.address().port+'/');
+ const r=await page.evaluate(()=>{
+  const h=WarcraftTest.fresh();h.className='Mag';h.path='Magiczne Ostrze';h.level=12;h.abilityState=WarcraftAbilities.fresh();
+  const A=WarcraftAbilities,T=WarcraftTalents,P=WarcraftPaths,calc=()=>WarcraftTest.calculate(h),state=()=>A.state(h,calc());
+  const gift=state().granted.has('rogue-combat:1:nieczyste-zagrywki');
+  const talent=T.options(h,10).find(t=>t.path);h.talents={Mag:{10:talent.id}};
+  const combo=A.byId['rogue-shadows:2:zabojcza-kombinacja'],s=state(),access=s.available(combo),other=s.available(A.data.abilities.find(a=>a.bookId==='rogue-shadows'&&a.id!==combo.id));
+  h.abilityState.purchases.push(combo.id);const bought=state().owned.has(combo.id),third=state().allowed['rogue-combat'].includes(3);
+  const saved=WarcraftTest.validate(JSON.parse(JSON.stringify(h))),savedTalent=T.selected(saved,10)?.id;
+  if(!state().granted.has(combo.id)||state().spent!==0)throw new Error('Zabójcza Kombinacja nie jest darmowym grantem');
+  const dirty=A.byId['rogue-combat:1:nieczyste-zagrywki'];if(!WarcraftAbilityEffects.render(dirty,h,calc()).includes('ability-effect-change'))throw new Error('Brak zielonego ograniczenia');
+  const before=calc().stats.preparation,m=P.entry(h).milestones.find(m=>m.level===12);
+  h.pathBonuses={[P.key(h)]:{choices:{[m.id]:[m.perks.find(p=>p.name==='Gotowe znaki').id]}}};
+  const prep=calc().stats.preparation-before,glyphs=WarcraftSourceAbilities.owned(h).filter(a=>a.sourceDetail.includes('· Glify ·'));
+  const wind=glyphs.find(a=>a.name==='Glif Porywistego Wiatru');
+  h.pathBonuses[P.key(h)].choices[m.id]=[m.perks.find(p=>p.name==='Łańcuch Znaków Magicznych').id];
+  const c=calc();h.current.energy=0;const cast=WarcraftCasting.cast(wind,h,c),energy=h.current.energy;
+  h.level=2;const low=WarcraftSourceAbilities.owned(h).filter(a=>a.sourceDetail.includes('· Glify ·')).length;
+  h.path='';h.level=12;const lost=state().available(combo),hidden=!T.options(h,10).some(t=>t.path);
+  return {gift,access,other,bought,third,savedTalent,talent:talent.id,prep,glyphs:glyphs.map(a=>a.name),cast:cast.ok,energy,low,lost,hidden};
+ });
+ for(const key of ['gift','access','bought','third','cast','hidden'])assert.equal(r[key],true,key);
+ assert.equal(r.other,false);assert.equal(r.lost,false);assert.equal(r.savedTalent,r.talent);assert.equal(r.prep,1);assert.equal(r.glyphs.length,6);assert.equal(r.low,0);assert.equal(r.energy,3);
+ console.log('PASS: free Dirty Tricks, alternate talent/save, restricted combination purchase, circle III, preparation, six glyphs, regeneration and rollback');
+ await page.locator('#current-fate').fill('1');await page.locator('[data-summary-edit="stat:fate"]').click();await page.locator('#summaryEditValue').fill('7');await page.locator('#summaryEditForm button[type="submit"]').click();await page.locator('#current-fate').click();
+ await page.reload();assert.equal(await page.locator('#current-fate').inputValue(),'1');assert.equal(await page.locator('#max-fate').inputValue(),'7');
+ await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ console.log('PASS: editable current/maximum Fate, persistence and mobile');
+}finally{await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});

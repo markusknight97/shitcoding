@@ -1,0 +1,9 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {chromium}=require('C:/Users/marku/AppData/Local/Temp/opencode/warcraft-pdf-tools/node_modules/playwright');
+const {createPreview}=require('./preview.cjs');
+(async()=>{const server=createPreview();await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch();try{
+ const page=await browser.newPage();await page.goto('http://127.0.0.1:'+server.address().port+'/');
+ const id=await page.evaluate(()=>{const store=JSON.parse(localStorage.getItem('warcraft-rpg-10.1-local-v1')),h=store.heroes.find(h=>h.id===store.selected);h.extraPU=100;h.abilityState.extraBooks.push('war-fury@3');const c=WarcraftTest.calculate(h),s=WarcraftAbilities.state(h,c),a=WarcraftAbilities.data.abilities.find(a=>a.cost>0&&!a.free&&s.available(a)&&!s.granted.has(a.id)&&!WarcraftAbilities.requirements(a,h,c,s.owned).ok);localStorage.setItem('warcraft-rpg-10.1-local-v1',JSON.stringify(store));return a?.id;});assert.ok(id);
+ await page.reload();await page.locator('[data-character-tab=abilities]').click();await page.evaluate(()=>{const d=document.getElementById('abilityCatalog');if(d)d.open=true;});const button=page.locator('[data-buy-ability="'+id+'"]');assert.ok(await button.isDisabled());assert.match(await button.getAttribute('title'),/niespełnione wymagania/);assert.deepEqual(await button.evaluate(el=>({color:getComputedStyle(el).color,cursor:getComputedStyle(el).cursor,opacity:getComputedStyle(el).opacity})),{color:'rgb(129, 137, 141)',cursor:'not-allowed',opacity:'0.55'});assert.ok(await page.locator('[data-buy-ability]:enabled').count());console.log('PASS: unmet requirements disable and gray purchase buttons even with sufficient PU; eligible purchases remain enabled');
+ }finally{await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});

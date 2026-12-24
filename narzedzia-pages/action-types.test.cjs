@@ -1,0 +1,17 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {chromium}=require('C:/Users/marku/AppData/Local/Temp/opencode/warcraft-pdf-tools/node_modules/playwright');
+const {createPreview}=require('./preview.cjs');
+(async()=>{const server=createPreview();await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch();try{const page=await browser.newPage();await page.goto('http://127.0.0.1:'+server.address().port+'/');const checks=await page.evaluate(()=>{const T=WarcraftTest,B=WarcraftTurnBudget,C=WarcraftCasting,A=WarcraftAbilities,out={};const h=T.fresh();h.className='Wojownik';h.summaryEdits={turns:10};const c=()=>T.calculate(h),check=(key,value)=>out[key]=!!value;
+ const spell=(name,type,casting='0,5 tury')=>({...A.byId['war-arms:1:heroiczny-cios'],name,types:[type],casting,castCost:'brak',text:name+'\nTyp: '+type+'\nCzas rzucania: '+casting+'\nKoszt: brak\nSzansa: pewna'});
+ const attack=spell('Test ataku','Uderzenie'),shot=spell('Test strzału','Strzał'),ability=spell('Test zdolności','Zaklęcie'),move=spell('Test ruchu','Translokacja'),other=spell('Test innej','Inne'),free=spell('Test darmowej','Uderzenie','darmowe');
+ check('classification',B.actionType(attack,h,c())==='attack'&&B.actionType(shot,h,c())==='shot'&&B.actionType(move,h,c())==='move'&&B.actionType(other,h,c())==='other'&&B.actionType(free,h,c())===null);
+ check('basic attack reported',WarcraftTime.reportBasic(h).ok&&B.state(h).spent===1);check('attack blocks strike',!C.plan(attack,h,c()).ok&&/Atak/.test(C.plan(attack,h,c()).reason));check('separate shot allowed',C.plan(shot,h,c()).ok);check('basic shot reported',WarcraftTime.reportBasic(h,undefined,'ranged').ok);check('shot blocks shot ability',!C.plan(shot,h,c()).ok);
+ check('free ignores action limit',C.cast(free,h,c()).ok);check('free does not spend time',B.state(h).spent===2);
+ check('free basic ignores type and time limits',WarcraftTime.reportBasic(h,undefined,'melee',{free:true}).ok&&B.state(h).spent===2);
+ check('move repeats',C.cast(move,h,c()).ok&&C.cast(move,h,c()).ok);check('other repeats',C.cast(other,h,c()).ok&&C.cast(other,h,c()).ok);
+ delete h.castingTurns.uses[ability.id];check('ability cast tracked',C.cast(ability,h,c()).ok&&B.actionReason(h,'ability'));const another={...ability,id:'test-other-ability'};const model=WarcraftAbilityEffects.model(h,c());model.state.owned.add(another.id);check('different ability shares type limit',!C.plan(another,h,c(),model).ok);
+ const before=JSON.stringify(h);check('failed repeat atomic',!C.cast(attack,h,c()).ok&&JSON.stringify(h)===before);check('explicit MG exception',C.cast(attack,h,c(),'success',{allowUseLimit:true}).ok);
+ const turns=C.validateTurns(h.castingTurns);turns.turn++;h.castingTurns=turns;check('new turn clears category limits',!B.actionReason(h,'attack')&&!B.actionReason(h,'shot')&&!B.actionReason(h,'ability'));
+ const charge=WarcraftCombatEvents.report(h,c(),'charge');check('charge consumes attack type',charge.ok&&!!B.actionReason(h,'attack'));check('charge cannot repeat',!WarcraftCombatEvents.report(h,c(),'charge').ok);
+ return out;});for(const [key,value]of Object.entries(checks))assert.equal(value,true,key);console.log('PASS: '+Object.keys(checks).length+' action type checks');}finally{await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,31 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {chromium}=require('C:/Users/marku/AppData/Local/Temp/opencode/warcraft-pdf-tools/node_modules/playwright');
+const {createPreview}=require('./preview.cjs');
+(async()=>{const server=createPreview();await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch();try{
+ const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:'+server.address().port+'/');
+ const result=await page.evaluate(()=>{
+  const C=WarcraftCooking,I=WarcraftInventory,h=WarcraftTest.fresh(),a=C.byId['cooking:1:chleb'];
+  const flour=n=>({...I.fresh(),id:'flour'+n,name:'Mąka',type:'consumable',quantity:n,weight:.05});
+  h.inventory=[flour(1)];const made=C.craft(h,a,{weight:.1}),first={ok:made.ok,left:h.inventory[0].quantity,type:made.item.type,recipe:made.item.cookingRecipe,effects:C.saved(h).effects.length};
+  const before=JSON.stringify(h.inventory),blocked=C.craft(h,a,{weight:.1});const unchanged=before===JSON.stringify(h.inventory),external=C.craft(h,a,{weight:.1,confirmed:['Mąka']}).ok;
+  const filet=C.byId['cooking:2:filet-na-ostro'];h.inventory=[{...I.fresh(),id:'bottle',name:'Butelka destylatu',type:'consumable',quantity:1,weight:.5}];
+  const missing=C.craftPlan(h,filet).missing.map(i=>i.name);C.craft(h,filet,{weight:.1,confirmed:missing});h.inventory=I.validate(JSON.parse(JSON.stringify(h.inventory)));const bottle=h.inventory[0];
+  const counts=C.recipes.map(a=>({name:a.name,n:C.ingredients(a).length}));
+  const bone=C.ingredients(C.byId['cooking:2:krwawa-polewka-na-kosciach']);
+  const herbRecipe=C.byId['cooking:1:magiczny-lukier'];h.inventory=[{...I.fresh(),id:'herb',name:'2 × 1x Dusichwast',weight:.1},{...I.fresh(),id:'honey',name:'Miód',type:'consumable',quantity:1,weight:.1}];
+  const deficit=C.craftPlan(h,herbRecipe).missing;C.craft(h,herbRecipe,{weight:.1,confirmed:deficit.map(i=>i.name)});const legacyHerb={type:h.inventory[0].type,quantity:h.inventory[0].quantity,weight:I.totalWeight([h.inventory[0]]),honey:h.inventory[1].quantity,deficit};
+  return {first,blocked:blocked.ok,unchanged,external,bottle:{quantity:bottle.quantity,fraction:bottle.cookingFraction,weight:I.totalWeight([bottle])},counts,bone,legacyHerb};
+ });
+ assert.deepEqual(result.first,{ok:true,left:0,type:'consumable',recipe:'cooking:1:chleb',effects:0});assert.equal(result.blocked,false);assert.equal(result.unchanged,true);assert.equal(result.external,true);
+ assert.deepEqual(result.bottle,{quantity:1,fraction:.75,weight:.375});assert.ok(result.counts.every(a=>a.n>=1));assert.equal(result.bone.length,5);assert.equal(result.bone[1].name,'Kości (z 2x porcjowania)');assert.equal(result.bone[4].name,'Duchowy Grzyb');
+ assert.deepEqual(result.legacyHerb,{type:'consumable',quantity:1,weight:.05,honey:0,deficit:[{name:'Miód',quantity:1}]});
+ await page.evaluate(()=>{const h=WarcraftTest.fresh();h.className='Mag';h.abilityState=WarcraftAbilities.fresh();h.abilityState.extraBooks=['cooking'];h.abilityState.purchases=['cooking:1:chleb','cooking:1:czekolada'];h.inventory=[{...WarcraftInventory.fresh(),id:'cocoa',name:'Kakao',type:'consumable',quantity:1,weight:.05}];localStorage.setItem('warcraft-rpg-10.1-local-v1',JSON.stringify({version:1,heroes:[h],selected:h.id}));});
+  await page.reload();await page.evaluate(()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close()));await page.locator('[data-character-tab=abilities]').click();await page.locator('#owned-tab-cooking').click();
+ const button=page.locator('[data-craft-food="cooking:1:czekolada"]');await button.click();await page.locator('.cooking-dialog input[name=weight]').fill('.2');await page.locator('.cooking-dialog button[type=submit]').click();
+ await page.waitForFunction(()=>document.querySelector('.cooking-dialog')?.textContent.includes("Czy posiadasz 'Mleko' lub zastępnik?"));await page.locator('.cooking-dialog button[type=submit]').click();await page.waitForFunction(()=>document.querySelector('.cooking-dialog')?.textContent.includes("Czy posiadasz 'Miód'"));await page.locator('.cooking-dialog [data-cancel]').click();await page.locator('.cooking-dialog').waitFor({state:'detached'});
+ const saved=()=>page.evaluate(()=>{const data=JSON.parse(localStorage.getItem('warcraft-rpg-10.1-local-v1'));return data.heroes[0].inventory;});assert.equal((await saved())[0].quantity,1);assert.equal((await saved()).length,1);
+ await button.click();await page.locator('.cooking-dialog input[name=weight]').fill('.2');await page.locator('.cooking-dialog button[type=submit]').click();await page.waitForFunction(()=>document.querySelector('.cooking-dialog')?.textContent.includes("Czy posiadasz 'Mleko'"));await page.locator('.cooking-dialog button[type=submit]').click();await page.waitForFunction(()=>document.querySelector('.cooking-dialog')?.textContent.includes("Czy posiadasz 'Miód'"));await page.locator('.cooking-dialog button[type=submit]').click();await page.locator('.cooking-dialog').waitFor({state:'detached'});
+ assert.equal((await saved())[0].quantity,0);assert.equal((await saved())[1].cookingRecipe,'cooking:1:czekolada');await page.reload();assert.equal((await saved())[1].quantity,1);assert.deepEqual(errors,[]);
+ console.log('PASS: recipe ingredients, atomic crafting/cancellation, missing confirmations, partial bottle mass/reload, owned recipe UI and saved output');
+}finally{await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});

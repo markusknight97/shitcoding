@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {chromium}=require('C:/Users/marku/AppData/Local/Temp/opencode/warcraft-pdf-tools/node_modules/playwright');
+const {createPreview}=require('./preview.cjs');
+(async()=>{const server=createPreview();await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch();try{
+ const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:'+server.address().port+'/');
+ const checks=await page.evaluate(()=>{const h=WarcraftTest.validate(WarcraftTest.fresh()),c=WarcraftTest.calculate(h),out=[];for(const [text,n]of [['Szansa: pewne',1],['Szansa: pewna',1],['Jest to darmowa, pewna akcja „Inne”.',1],['jako darmowej, pewnej akcji „Inne”.',1],['jako darmowej akcji pewnej',1],['jest pewną akcją',1],['Szansa: 100',2],['Szansa: WS + MBB',2],['Szansa: WS\nCel wykonuje pewną akcję.',2]]){const a={id:'test-certain',name:'Test',kind:'aktywna',text};out.push([text,WarcraftCasting.outcomes(a,h,c).length===n]);}return out;});for(const [text,ok]of checks)assert.equal(ok,true,text);
+ await page.evaluate(()=>{const key='warcraft-rpg-10.1-local-v1',s=JSON.parse(localStorage.getItem(key)),h=s.heroes.find(h=>h.id===s.selected);h.race='Draenei';h.subrace='Armia Światłości';h.className='Wojownik';h.startingEquipmentClass='Wojownik';h.level=25;h.talents={Wojownik:{5:'Wojownik:5:3'}};h.current.energy=20;localStorage.setItem(key,JSON.stringify(s));});await page.reload();await page.locator('[data-character-tab=abilities]').click();await page.locator('[data-owned-tab=active]').click();
+ const ids=await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('warcraft-rpg-10.1-local-v1')),h=s.heroes.find(h=>h.id===s.selected);return {racial:WarcraftSourceAbilities.owned(h).find(a=>a.name==='Gniew Naaru').id};});
+ for(const id of [ids.racial,'war-arms:1:okrzyk-bitewny']){assert.equal(await page.locator('#owned-active [data-cast-ability="'+id+'"][data-cast-outcome=failure]').count(),0);assert.equal(await page.locator('#owned-active [data-cast-ability="'+id+'"][data-cast-outcome=success]').count(),1);}
+ assert.equal(await page.locator('#owned-active [data-cast-ability="war-arms:1:heroiczny-cios"][data-cast-outcome=failure]').count(),1);assert.deepEqual(errors,[]);console.log('PASS: certain action buttons, prose and explicit chance, numeric 100 not certainty, racial and class UI');
+ }finally{await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});

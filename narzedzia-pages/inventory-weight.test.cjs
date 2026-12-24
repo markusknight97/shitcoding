@@ -1,0 +1,54 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {chromium}=require('C:/Users/marku/AppData/Local/Temp/opencode/warcraft-pdf-tools/node_modules/playwright');
+const {createPreview}=require('./preview.cjs');
+(async()=>{const server=createPreview();await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch();try{
+ const page=await browser.newPage();await page.goto('http://127.0.0.1:'+server.address().port+'/');
+ const model=await page.evaluate(()=>{
+  const I=WarcraftInventory,W=WarcraftWeapons,E=WarcraftEquipment,h=WarcraftTest.fresh();h.weight=11;
+  h.hands.main={...W.fresh().main,catalogId:'mace1',weight:2};h.hands.off={...W.fresh().off,catalogId:'shield',weight:3};
+  const item=I.fresh();Object.assign(item,{id:'heavy',name:'Ciężka broń',type:'weapon',weight:7});item.weapon.catalogId='mace2';h.inventory=[item];
+  const before=WarcraftTest.calculate(h).totalWeight;I.equip(h,'heavy');
+  const after=WarcraftTest.calculate(h).totalWeight,stored=h.inventory.map(it=>it.weight);
+  h.hands=W.validate(JSON.parse(JSON.stringify(h.hands)));h.armorPieces=E.validate(JSON.parse(JSON.stringify(h.armorPieces)));h.inventory=I.validate(JSON.parse(JSON.stringify(h.inventory)));
+  const reload=WarcraftTest.calculate(h).totalWeight;
+  const armor=I.fresh();Object.assign(armor,{id:'armor',name:'Pancerz',slot:'torso',weight:4});armor.armor.type='plate';h.inventory.push(armor);
+  const armorBefore=WarcraftTest.calculate(h).totalWeight;I.equip(h,'armor');const armorAfter=WarcraftTest.calculate(h).totalWeight;
+  const accessory=I.fresh();Object.assign(accessory,{id:'charm',name:'Talizman',slot:'talisman',weight:0.5});h.inventory.push(accessory);I.equip(h,'charm');h.armorPieces.talisman.equipped=false;
+  return {before,after,reload,stored,armorBefore,armorAfter,inactiveWeight:I.equippedWeight(h),manual:h.weight,legacy:W.validate({}).main.weight};
+ });
+ assert.deepEqual(model,{before:23,after:23,reload:23,stored:[2,3],armorBefore:27,armorAfter:23,inactiveWeight:7.5,manual:11,legacy:0});
+ await page.evaluate(()=>{const key='warcraft-rpg-10.1-local-v1',data=JSON.parse(localStorage.getItem(key)),h=data.heroes.find(h=>h.id===data.selected);h.weight=11;h.inventory=[];h.hands.main={...WarcraftWeapons.fresh().main,catalogId:'mace1',name:'Test masy',weight:3.5};h.armorPieces.torso={...WarcraftEquipment.fresh().torso,type:'plate',name:'Test pancerza',weight:4};localStorage.setItem(key,JSON.stringify(data));});
+ await page.reload();await page.locator('[data-character-tab]').filter({hasText:'Ekwipunek'}).click();
+ const snapshot=()=>page.evaluate(()=>{const data=JSON.parse(localStorage.getItem('warcraft-rpg-10.1-local-v1')),h=data.heroes.find(h=>h.id===data.selected);return {total:WarcraftTest.calculate(h).totalWeight,weights:h.inventory.map(it=>it.weight).sort((a,b)=>a-b)};});
+ assert.equal((await snapshot()).total,14.5);
+ await page.locator('#hand-card-main summary .unequip-item').click();await page.locator('#armorPieces summary[data-slot="torso"] .unequip-item').click();
+ await page.reload();assert.deepEqual(await snapshot(),{total:18.5,weights:[3.5,4]});
+ await page.locator('[data-character-tab]').filter({hasText:'Ekwipunek'}).click();
+ for(let i=0;i<2;i++){const card=page.locator('#inventoryList .inventory-item').first();await card.locator(':scope > summary').click();await card.locator('[data-equip-inventory]').click();}
+ await page.reload();assert.deepEqual(await snapshot(),{total:14.5,weights:[]});
+ await page.locator('[data-character-tab]').filter({hasText:'Ekwipunek'}).click();await page.locator('#armorPieces summary[data-slot="torso"] .unequip-item').click();
+ await page.reload();assert.deepEqual(await snapshot(),{total:18.5,weights:[4]});
+ const armorSwap=await page.evaluate(()=>{const h=WarcraftTest.fresh(),I=WarcraftInventory,E=WarcraftEquipment;h.armorPieces.torso={...E.fresh().torso,type:'plate',name:'Stary pancerz',weight:4};const it=I.fresh();Object.assign(it,{id:'replacement',name:'Nowy pancerz',slot:'torso',weight:6});it.armor.type='leather';h.inventory=[it];const before=I.totalWeight(h.inventory)+I.equippedWeight(h);I.equip(h,it.id);h.armorPieces=E.validate(JSON.parse(JSON.stringify(h.armorPieces)));return {before,after:I.totalWeight(h.inventory)+I.equippedWeight(h),stored:h.inventory[0].weight,equipped:h.armorPieces.torso.weight};});
+ assert.deepEqual(armorSwap,{before:6,after:4,stored:4,equipped:6});
+  const foods=await page.evaluate(()=>{
+   const I=WarcraftInventory,foods=SHOP_ITEMS.filter(i=>i.category==='Artykuły spożywcze');
+   const records=foods.map((food,index)=>WarcraftTrade.itemRecord(food,3,'food-'+index));
+   const legacy=I.validate([{...I.fresh(),id:'legacy-food',name:'3 × Chleb',weight:.3,effects:'Suplement Przedmiotów, str. 491.'}])[0];
+   const h=WarcraftTest.fresh();h.inventory=records;
+   const key='warcraft-rpg-10.1-local-v1',data=JSON.parse(localStorage.getItem(key)),hero=data.heroes.find(h=>h.id===data.selected);hero.inventory=records;localStorage.setItem(key,JSON.stringify(data));
+   return {count:foods.length,types:records.every(i=>i.type==='consumable'&&i.quantity===3),blocked:records.every(i=>!I.equip(h,i.id)),legacy:{type:legacy.type,name:legacy.name,quantity:legacy.quantity,weight:Math.round(I.totalWeight([legacy])*100)/100},stable:JSON.stringify(I.validate([legacy]))===JSON.stringify(I.validate(I.validate([legacy])))};
+  });
+  assert.deepEqual(foods,{count:14,types:true,blocked:true,legacy:{type:'consumable',name:'Chleb',quantity:3,weight:.3},stable:true});
+  await page.reload();await page.locator('[data-character-tab]').filter({hasText:'Ekwipunek'}).click();
+  assert.equal(await page.locator('[data-equip-inventory]').count(),0);
+  const foodCard=page.locator('#inventoryList .inventory-item').first();await foodCard.locator('summary').click();
+  await foodCard.locator('[data-edit-inventory]').click();
+  assert.equal(await page.locator('#bagBonusFields').isVisible(),false);
+  await page.keyboard.press('Escape');
+  await foodCard.locator('[data-consume-inventory]').click();
+  assert.equal(await foodCard.locator('[data-inventory-quantity]').inputValue(),'2');
+  await page.reload();await page.locator('[data-character-tab]').filter({hasText:'Ekwipunek'}).click();
+  await foodCard.locator('summary').click();assert.equal(await foodCard.locator('[data-inventory-quantity]').inputValue(),'2');
+  console.log('PASS: equipment mass; all 14 foods consumable, legacy quantity/mass, blocked equip, hidden bonuses, consumption and reload');
+}finally{await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});

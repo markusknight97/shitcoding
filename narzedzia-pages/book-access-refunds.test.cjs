@@ -1,0 +1,31 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {chromium}=require('C:/Users/marku/AppData/Local/Temp/opencode/warcraft-pdf-tools/node_modules/playwright');
+const {createPreview}=require('./preview.cjs');
+(async()=>{const server=createPreview();await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch();try{
+ const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:'+server.address().port+'/');
+ const plans=await page.evaluate(()=>{
+  const A=WarcraftAbilities,C=WarcraftTest.calculate,make=()=>{const h=WarcraftTest.fresh();h.abilityState=A.fresh();h.restrictedPU=WarcraftBookPools.validate();h.abilityHistory={};return h;};
+  const h=make();h.className='Mag';h.path='Magiczne Ostrze';h.level=10;h.abilityState.extraBooks=['priest-light@1'];
+  const find=book=>A.data.abilities.find(a=>a.bookId===book&&a.circle===1&&a.cost>0&&!a.requirements&&!A.state(h,C(h)).granted.has(a.id));
+  const rogue=find('rogue-combat'),mage=find('mage-fire'),manual=find('priest-light');h.abilityState.purchases=[rogue.id,mage.id,manual.id];h.abilityHistory[rogue.id]=4;
+  const original=JSON.stringify(h),plan=A.professionChangePlan(h,'path','',C),classPlan=A.professionChangePlan(h,'className','Wojownik',C),unchanged=JSON.stringify(h)===original;
+  const feast=make();feast.className='Kapłan';feast.path='Kapłan Uczty';const recipes=A.data.abilities.filter(a=>a.bookId==='cooking'&&a.circle===1&&a.kind==='przepis'&&a.cost>0&&!a.requirements);feast.abilityState.purchases=recipes.slice(0,2).map(a=>a.id);feast.abilityState.basicPurchases=[recipes[0].id];const recipePlan=A.professionChangePlan(feast,'path','',C);
+  const t=make();t.className='Mag';t.path='Technomag';const pool=WarcraftBookPools.pools(t).find(p=>p.books.includes('tinker-general')),a=A.data.abilities.find(a=>WarcraftBookPools.accepts(t,pool,a)&&!a.requirements&&a.cost<=pool.total&&!A.state(t,C(t)).granted.has(a.id));t.restrictedPU.purchases=[{pool:pool.id,ability:a.id}];const restrictedPlan=A.professionChangePlan(t,'path','',C);
+  return {unchanged,removed:plan.removed,kept:plan.after.abilityState.purchases,rogue:rogue.id,mage:mage.id,manual:manual.id,refund:plan.refund,rogueCost:rogue.cost,history:plan.after.abilityHistory,manualRights:A.access(classPlan.after).allowed['priest-light'],recipeRefund:recipePlan.refund,basic:recipes[0].cost,general:recipes[1].cost,restricted:restrictedPlan.refund,restrictedPool:pool.id,restrictedCost:a.cost,restrictedRemaining:restrictedPlan.after.restrictedPU.purchases};
+ });
+ assert.ok(plans.unchanged);assert.deepEqual(plans.removed,[plans.rogue]);assert.deepEqual(plans.kept,[plans.mage,plans.manual]);assert.equal(plans.refund.general,plans.rogueCost);assert.ok(!Object.hasOwn(plans.history,plans.rogue));assert.deepEqual(plans.manualRights,[1]);assert.equal(plans.recipeRefund.basic,plans.basic);assert.equal(plans.recipeRefund.general,plans.general);assert.equal(plans.restricted.general,0);assert.equal(plans.restricted.restricted[plans.restrictedPool],plans.restrictedCost);assert.deepEqual(plans.restrictedRemaining,[]);
+ const fixture=await page.evaluate(()=>{
+  const store=JSON.parse(localStorage.getItem('warcraft-rpg-10.1-local-v1')),h=store.heroes.find(h=>h.id===store.selected),A=WarcraftAbilities;h.className='Mag';h.path='Magiczne Ostrze';h.level=10;h.abilityState=A.fresh();h.restrictedPU=WarcraftBookPools.validate();h.abilityState.extraBooks=['priest-light@1'];const a=A.data.abilities.find(a=>a.bookId==='rogue-combat'&&a.circle===1&&a.cost>0&&!a.requirements&&!A.state(h,WarcraftTest.calculate(h)).granted.has(a.id));h.abilityState.purchases=[a.id];h.abilityHistory[a.id]=3;localStorage.setItem('warcraft-rpg-10.1-local-v1',JSON.stringify(store));return {id:a.id};
+ });await page.reload();
+ page.once('dialog',d=>{assert.match(d.message(),/zwróci/);d.dismiss();});await page.locator('#pathSelect').selectOption('');assert.equal(await page.locator('#pathSelect').inputValue(),'Magiczne Ostrze');
+ assert.ok(await page.evaluate(id=>{const s=JSON.parse(localStorage.getItem('warcraft-rpg-10.1-local-v1'));return s.heroes.find(h=>h.id===s.selected).abilityState.purchases.includes(id);},fixture.id));
+ page.once('dialog',d=>d.accept());await page.locator('#pathSelect').selectOption('');assert.equal(await page.locator('#pathSelect').inputValue(),'');await page.reload();assert.ok(await page.evaluate(id=>{const s=JSON.parse(localStorage.getItem('warcraft-rpg-10.1-local-v1'));return !s.heroes.find(h=>h.id===s.selected).abilityState.purchases.includes(id);},fixture.id));
+ await page.locator('[data-character-tab=abilities]').click();
+ const audit=async()=>page.evaluate(()=>{const all=JSON.parse(localStorage.getItem('warcraft-rpg-10.1-local-v1')),h=all.heroes.find(h=>h.id===all.selected),s=WarcraftAbilities.state(h,WarcraftTest.calculate(h));return [...document.querySelectorAll('#abilityList [data-rule-key]')].map(el=>WarcraftAbilities.byId[el.dataset.ruleKey]).filter(a=>!s.available(a)).map(a=>a.id);});
+  await page.locator('#abilityCatalog > summary').click();await page.locator('#abilityView').waitFor({state:'visible'});
+ for(const view of ['available','owned','purchased']){await page.locator('#abilityView').selectOption(view);assert.deepEqual(await audit(),[]);}await page.locator('#abilityView').selectOption('available');
+ assert.ok(await page.locator('#abilityBook option[value="priest-light"]').count());assert.equal(await page.locator('#abilityBook option[value="rogue-combat"]').count(),0);
+ const rights=await page.evaluate(()=>{const h=WarcraftTest.fresh();h.className='Mag';h.path='Magiczne Ostrze';h.race='Gnomy';h.abilityState=WarcraftAbilities.fresh();h.abilityState.extraBooks=['priest-light@3'];return WarcraftAbilities.access(h).allowed;});assert.deepEqual(rights.technology,[1,2]);assert.deepEqual(rights['rogue-combat'],[1,2]);assert.deepEqual(rights['priest-light'],[3]);
+ assert.deepEqual(errors,[]);console.log('PASS: accessible books/circles only, automatic/manual rights, transactional confirmation/cancellation, retained purchases, general/basic/restricted refunds and persistence');
+ }finally{await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});

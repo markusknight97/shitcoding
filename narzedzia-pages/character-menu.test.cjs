@@ -1,0 +1,21 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {chromium}=require('C:/Users/marku/AppData/Local/Temp/opencode/warcraft-pdf-tools/node_modules/playwright'),{createPreview}=require('./preview.cjs');
+(async()=>{const server=createPreview();await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
+ try{browser=await chromium.launch();const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.stack));await page.goto('http://127.0.0.1:'+server.address().port+'/');
+  const state=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('warcraft-rpg-10.1-local-v1')));
+  const ids=await page.evaluate(()=>{const key='warcraft-rpg-10.1-local-v1',data=JSON.parse(localStorage.getItem(key));data.heroes=['Ala <img src=x>','Borys','Celina'].map((name,i)=>{const h=WarcraftTest.validate(WarcraftTest.fresh());h.name=name;h.current.hp=i+2;return h;});data.selected=data.heroes[0].id;localStorage.setItem(key,JSON.stringify(data));return data.heroes.map(h=>h.id);});await page.reload();
+  const menu=page.locator('#characterActionsMenu');assert.equal(await page.locator('#duplicateBtn').isVisible(),false);
+  assert.equal(await page.locator('#heroSelect').isVisible(),false);assert.match(await page.locator('#characterPickerName').innerText(),/Ala <img src=x>.*Poziom 1/);
+  await menu.locator('summary').click();await page.locator('[data-switch-character="'+ids[2]+'"]').click();assert.equal((await state()).selected,ids[2]);assert.match(await page.locator('#characterPickerName').innerText(),/Celina/);await menu.locator('summary').click();await page.locator('[data-switch-character="'+ids[0]+'"]').click();
+  const open=()=>menu.locator('summary').click();const select=async ids=>{for(const input of await page.locator('#characterActionChoices input').all()){const id=await input.getAttribute('data-character-action-id');await input.setChecked(ids.includes(id));}};
+  await open();assert.equal(await page.locator('#characterActionChoices img').count(),0);await select([]);assert.equal((await state()).selected,ids[0]);assert.equal(await page.locator('#duplicateBtn').isDisabled(),true);assert.equal(await page.locator('#deleteBtn').isDisabled(),true);
+  await select(ids.slice(0,2));await page.locator('#duplicateBtn').click();let data=await state();assert.equal(data.heroes.length,5);assert.equal(new Set(data.heroes.map(h=>h.id)).size,5);assert.equal(data.heroes[3].name,'Ala <img src=x> — kopia');assert.equal(data.heroes[3].current.hp,2);assert.equal(data.heroes[4].current.hp,3);assert.equal(data.selected,data.heroes[3].id);
+  const before=JSON.stringify(data);await open();await select(ids.slice(0,2));page.once('dialog',d=>d.dismiss());await page.locator('#deleteBtn').click();assert.equal(JSON.stringify(await state()),before);
+  page.once('dialog',d=>d.accept());await page.locator('#deleteBtn').click();data=await state();assert.equal(data.heroes.length,3);assert.equal(data.selected,data.heroes[1].id);assert.equal(data.heroes[0].name,'Celina');
+  await open();await page.locator('#newBtn').click();data=await state();assert.equal(data.heroes.length,4);assert.equal(data.selected,data.heroes[3].id);
+  await open();await select(data.heroes.map(h=>h.id));page.once('dialog',d=>d.accept());await page.locator('#deleteBtn').click();data=await state();assert.equal(data.heroes.length,1);assert.equal(data.selected,data.heroes[0].id);await page.reload();assert.equal((await state()).heroes.length,1);
+  for(const width of [1440,390]){await page.setViewportSize({width,height:900});await open();assert.equal(await page.locator('#newBtn').isVisible(),true);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await page.keyboard.press('Escape');assert.equal(await menu.evaluate(e=>e.open),false);}
+  await open();await page.evaluate(()=>document.getElementById('compactView').click());assert.equal(await menu.evaluate(e=>e.open),false);assert.deepEqual(errors,[]);console.log('PASS: dropdown, safe selection, batch duplicate/delete, cancel, active hero preservation, empty selection, create, last deletion fallback, reload and mobile');
+ }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
+})().catch(e=>{console.error(e);process.exitCode=1;});

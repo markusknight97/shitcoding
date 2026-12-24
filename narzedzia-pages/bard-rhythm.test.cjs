@@ -1,0 +1,23 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {chromium}=require('C:/Users/marku/AppData/Local/Temp/opencode/warcraft-pdf-tools/node_modules/playwright');
+const {createPreview}=require('./preview.cjs');
+(async()=>{const server=createPreview();await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch();try{
+ const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:'+server.address().port+'/');
+ const checks=await page.evaluate(()=>{const h=WarcraftTest.validate(WarcraftTest.fresh()),F=WarcraftAbilityFormulas;h.className='Wojownik';h.path='Pieśniarz Bitewny';h.skills.performance.purchases=['general'];h.skills.performance.bonus=5;const c=WarcraftTest.calculate(h),ch=c.skillChances.performance.chance;
+  const markup='Bitewny Rytm – ma szansę równą „Odgrywanie i Występy”+10.',solo='[Typ: okrzyk, Zasięg: 3+1/10 CHA, Szansa: „Odgrywanie i Występy”]';
+  const r1=F.render(markup,h,c),r2=F.render(solo,h,c);return [ch,r1,r2,/ability-formula-result/.test(r1),r1.includes(String(ch+10)),r2.includes(String(ch)),!/(?<!zna)cudzysłów/i.test('')];});
+ assert.equal(checks[0]>=25,true,'chance');assert.ok(checks[3]&&checks[4],'rytm');assert.ok(checks[5],'solo');
+ const id=await page.evaluate(()=>{const key='warcraft-rpg-10.1-local-v1',s=JSON.parse(localStorage.getItem(key)),h=s.heroes.find(h=>h.id===s.selected);h.className='Wojownik';h.path='Pieśniarz Bitewny';h.level=21;h.startingEquipmentClass='Wojownik';localStorage.setItem(key,JSON.stringify(s));return h.id;});await page.reload();
+ await page.locator('[data-character-tab=overview]').click();
+ const panel=page.locator('#pathBonuses');
+ const rytm=panel.locator('li').filter({hasText:'Bitewny Rytm'});
+ const chance=await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('warcraft-rpg-10.1-local-v1')),h=s.heroes.find(h=>h.id===s.selected);return WarcraftTest.calculate(h).skillChances.performance.chance;});
+ const rytmBoxes=await rytm.locator('.ability-formula-result').allTextContents();
+ assert.ok(rytmBoxes.includes(String(chance+10)),'rytm='+String(chance+10)+' w '+JSON.stringify(rytmBoxes));
+ const rytmTooltips=await rytm.locator('[title*="Odgrywanie"]').getAttribute('title');
+ assert.match(rytmTooltips,/Odgrywanie/,'rytm tooltip source');
+ const solo=panel.locator('li').filter({hasText:'Oniemiające Solo'});
+ assert.ok((await solo.locator('.ability-formula-result').allTextContents()).includes(String(chance)),'solo='+chance);
+ assert.deepEqual(errors,[]);console.log('PASS: Pieśniarz panel computes Bitewny Rytm (skill+10) and Oniemiające Solo (skill), tooltips show sources');
+ }finally{await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1});

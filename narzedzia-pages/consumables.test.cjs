@@ -1,0 +1,21 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {chromium}=require('C:/Users/marku/AppData/Local/Temp/opencode/warcraft-pdf-tools/node_modules/playwright');
+const {createPreview}=require('./preview.cjs');
+(async()=>{const server=createPreview();await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch();try{
+ const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:'+server.address().port+'/');
+ const model=await page.evaluate(()=>{const I=WarcraftInventory,old=I.validate([{id:'old',name:'Stary',weight:2}])[0],items=I.validate([{id:'vial',name:'Fiolka',type:'consumable',weight:.25,quantity:4},{name:'Zero',type:'consumable',weight:9,quantity:0},{name:'Ujemna',type:'consumable',quantity:-5},{name:'Ułamek',type:'consumable',quantity:2.9},{name:'Brak',type:'consumable'}]),h=WarcraftTest.fresh();h.inventory=items;return {old:[old.id,old.type,old.weight],quantity:items.map(it=>it.quantity),weight:I.totalWeight(items),equip:I.equip(h,'vial')};});
+ assert.deepEqual(model,{old:['old','equipment',2],quantity:[4,0,0,2,1],weight:1,equip:false});
+ await page.locator('[data-character-tab]').filter({hasText:'Ekwipunek'}).click();await page.locator('#addInventoryBtn').click();await page.locator('#bagType').selectOption('consumable');
+ assert.equal(await page.locator('#bagEquipmentFields').isVisible(),false);assert.equal(await page.locator('#bagWeaponFields').isVisible(),false);assert.equal(await page.locator('#bagBonusFields').isVisible(),false);
+ await page.locator('#bagName').fill('Fiolka z krwią Eredara');await page.locator('#bagWeight').fill('0.25');await page.locator('#bagQuantity').fill('4');await page.locator('#bagEffects').fill('+20 szansy i +2 obrażeń zdolności na 5 tur (str. 55)');await page.locator('#inventoryForm button[type="submit"]').click();
+ const read=()=>page.evaluate(()=>{const data=JSON.parse(localStorage.getItem('warcraft-rpg-10.1-local-v1')),h=data.heroes.find(h=>h.id===data.selected),it=h.inventory.find(it=>it.name==='Fiolka z krwią Eredara');return {type:it.type,quantity:it.quantity,weight:it.weight,total:WarcraftInventory.totalWeight(h.inventory),effects:it.effects};});
+ assert.equal((await read()).total,1);assert.equal(await page.locator('[data-equip-inventory]').count(),0);
+ await page.locator('#inventoryList summary').click();await page.locator('[data-inventory-adjust][data-delta="-1"]').click();assert.equal((await read()).quantity,3);await page.locator('[data-inventory-adjust][data-delta="1"]').click();assert.equal((await read()).quantity,4);
+ await page.locator('[data-inventory-quantity]').fill('0');await page.locator('[data-inventory-quantity]').press('Tab');assert.equal((await read()).total,0);assert.equal(await page.locator('[data-inventory-adjust][data-delta="-1"]').isDisabled(),true);
+ await page.locator('[data-inventory-adjust][data-delta="1"]').click();await page.locator('[data-edit-inventory]').click();assert.equal(await page.locator('#bagQuantity').inputValue(),'1');await page.locator('#bagQuantity').fill('6');await page.locator('#inventoryForm button[type="submit"]').click();
+ await page.reload();assert.deepEqual(await read(),{type:'consumable',quantity:6,weight:.25,total:1.5,effects:'+20 szansy i +2 obrażeń zdolności na 5 tur (str. 55)'});
+ await page.locator('[data-character-tab]').filter({hasText:'Ekwipunek'}).click();await page.locator('#inventoryTypeFilter').selectOption('consumable');assert.equal(await page.locator('#inventoryList .inventory-item:visible').count(),1);
+ await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);
+ console.log('PASS: consumable type, metadata, quantity form and backpack +/−, zero, per-unit mass, persistence, filter, mobile, legacy defaults and equip rejection');
+}finally{await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});
