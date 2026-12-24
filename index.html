@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <base href="assets/">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Warcraft · Karta postaci</title>
+  <link rel="stylesheet" href="start.css">
+  <script defer src="start.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="podrecznik.css">
+  <link rel="stylesheet" href="ekwipunek.css">
+  <link rel="stylesheet" href="wyposazenie.css">
+  <link rel="stylesheet" href="karta.css">
+  <link rel="stylesheet" href="bagaz.css">
+  <link rel="stylesheet" href="handel.css">
+  <link rel="stylesheet" href="naglowek.css">
+  <link rel="stylesheet" href="ui-qol.css">
+  <link rel="stylesheet" href="towarzysze.css">
+  <script defer src="wersja-zasad.js"></script>
+  <script defer src="balans.js"></script>
+  <script defer src="uklad.js"></script>
+  <script defer src="podrecznik.js"></script>
+  <script defer src="formatowanie.js"></script>
+  <script defer src="rasy.js"></script>
+  <script defer src="ekwipunek.js"></script>
+  <script defer src="bronie.js"></script>
+  <script defer src="bagaz.js"></script>
+  <script defer src="dane-sklepu.js"></script>
+  <script defer src="handel.js"></script>
+  <script defer src="sciezki.js"></script>
+  <script defer src="dane-sciezek.js"></script>
+  <script defer src="dane-zasad.js"></script>
+  <script defer src="umiejetnosci.js"></script>
+  <script defer src="zasoby-wzory.js"></script>
+  <script defer src="dane-zdolnosci.js"></script>
+  <script defer src="korekty-danych-zdolnosci.js"></script>
+  <script defer src="dane-wytworow.js"></script>
+  <script defer src="odnowienia-katalog.js"></script>
+  <script defer src="kleryk-kuzni.js"></script>
+  <script defer src="bonusy-sciezek.js"></script>
+  <script defer src="talenty.js"></script>
+  <script defer src="granty-sciezek.js"></script>
+  <script defer src="mechanika-sciezek.js"></script>
+  <script defer src="wzory-zdolnosci.js"></script>
+  <script defer src="zdolnosci.js"></script>
+  <script defer src="pule-ksiag.js"></script>
+  <script defer src="umiejetnosci-efekty.js"></script>
+  <script defer src="efekty-zdolnosci.js"></script>
+  <script defer src="zdolnosci-pochodzenia.js"></script>
+  <script defer src="zadania-talentow.js"></script>
+  <script defer src="grymuar.js"></script>
+  <script defer src="bestiariusz.js"></script>
+  <script defer src="towarzysze.js"></script>
+  <script defer src="wierzchowce.js"></script>
+  <script defer src="przywolania-specjalne.js"></script>
+  <script defer src="zdarzenia-walki.js"></script>
+  <script defer src="rzucanie-zdolnosci.js"></script>
+  <script defer src="tury-w-turze.js"></script>
+  <script defer src="transformacje.js"></script>
+  <script defer src="druid.js"></script>
+  <script defer src="uplyw-czasu.js"></script>
+  <script defer src="limity-dzienne.js"></script>
+  <script defer src="wojownik.js"></script>
+  <script defer src="wojownik-zdolnosci.js"></script>
+  <script defer src="doswiadczenie.js"></script>
+  <script defer src="szalenstwo.js"></script>
+  <script defer src="reakcje.js"></script>
+  <script defer src="efekty-broni.js"></script>
+  <script defer src="opisy.js"></script>
+  <script defer src="podpowiedzi.js"></script>
+  <script defer src="ui-qol.js"></script>
+  <script defer src="edycja-podsumowania.js"></script>
+  <script defer src="ekwipunek-startowy.js"></script>
+  <script defer src="paladyn.js"></script>
+  <script defer src="smoczy-czempion.js"></script>
+  <script defer src="lotr.js"></script>
+  <script defer src="kaplan-mnich-ksiegi.js"></script>
+  <script defer src="ksiegi-decyzje.js"></script>
+  <script defer src="mag.js"></script>
+  <script defer src="mag-decyzje.js"></script>
+  <script defer src="blogoslawiona-uczta.js"></script>
+  <script defer src="kuchnia.js"></script>
+  <script defer src="czarnoksieznik.js"></script>
+  <script defer src="czarnoksieznik-decyzje.js"></script>
+  <script defer src="ludzie-nagi.js"></script>
+  <script defer src="dziedzic-tytanow.js"></script>
+  <script defer src="panteon-konstelar.js"></script>
+  <script defer src="wojownik-sciezki-wspolne.js"></script>
+  <script defer src="rycerz.js"></script>
+  <script defer src="gladiator.js"></script>
+  <script defer src="berserker.js"></script>
+  <script defer src="wojownik-morza-zywioly-karczma.js"></script>
+  <script defer src="kowal-wojenny.js"></script>
+  <script defer src="kowal-wojenny-praca.js"></script>
+  <script defer src="dziki-barbarzynca.js"></script>
+  <script defer src="rasy-rozdzial.js"></script>
+  <script defer src="rasy-zgloszenia.js"></script>
+  <script defer src="rasy-dalsze.js"></script>
+  <script defer src="rasy-loa-jinyu.js"></script>
+  <script defer src="zmiany-posmiertne.js"></script>
+  <script defer src="zolnierz-upadlych.js"></script>
+  <script defer src="zolnierz-upadlych-talenty.js"></script>
+  <script defer src="zwoje.js"></script>
+  <script defer src="mech-pancerz.js"></script>
+  <script defer src="zlom.js"></script>
+  <script defer src="sloncowierca.js"></script>
+  <script defer src="obronca.js"></script>
+<script defer src="rycerz-smierci.js"></script>
+  <script defer src="tarczownik.js"></script>
+  <script defer src="wybraniec.js"></script>
+  <script defer src="lowca-grubego-zwierza.js"></script>
+  <script defer src="wladca-bestii.js"></script>
+  <script defer src="jazda-partyzancka.js"></script>
+  <script defer src="szalony-naukowiec.js"></script>
+  <script defer src="przelomowe-ulepszenia.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<div id="startupScreen" role="status" aria-live="polite" aria-label="Ładowanie karty postaci">
+  <div class="startup-logo" role="img" aria-label="Warcraft RPG"><img src="Warcraft_2002.webp" alt=""><span>RPG</span></div>
+  <p id="startupStatus">Ładowanie karty…</p>
+  <noscript>Do uruchomienia karty wymagany jest JavaScript. Włącz go i odśwież stronę.</noscript>
+</div>
+<aside class="sidebar">
+  <div class="sigil">W</div><div class="brand">Warcraft RPG v10.1.0</div>
+  <nav aria-label="Główne menu">
+    <button data-tab="hero" class="active">◈ &nbsp; Karta postaci</button>
+    <button data-tab="book">▤ &nbsp; Podręcznik</button>
+    <button data-tab="help">? &nbsp; Jak korzystać</button>
+  </nav>
+  <div class="side-bottom"><span class="dot"></span> Działa bez internetu<p>Twoje postacie zostają na tym urządzeniu.</p></div>
+</aside>
+<main>
+  <div id="localTestBanner" class="local-test-banner">APKA LOKALNA DO TESTÓW!</div>
+  <header><span>TWÓJ STÓŁ. TWOJA OPOWIEŚĆ.</span><div class="header-actions"><span id="saveMessage" role="status" aria-live="polite">Automatyczny zapis…</span><button id="exportBtn">↓ Eksport</button><button id="importBtn">↑ Import</button><input id="importFile" type="file" accept=".json,application/json" hidden><button id="printBtn">Drukuj</button></div></header>
+  <section id="hero" class="tab">
+    <div class="page-heading"><div><p class="eyebrow">BOHATEROWIE AZEROTH</p><h1>Tu zaczyna się przygoda.</h1><p>Stwórz bohatera. Zasady i liczby zostaw swojej karcie.</p></div><button id="newBtn" class="primary">+ Nowa postać</button></div>
+    <div class="roster"><label>Twoje postacie <select id="heroSelect"></select></label><button id="duplicateBtn">Powiel</button><button id="deleteBtn" class="danger">Usuń postać</button></div>
+    <div class="card-toolbar"><span id="availablePU"></span></div>
+    <div class="layout" id="heroLayout">
+      <div>
+        <section class="card"><div class="section-title"><span>01</span><h2>Kim jest Twój bohater?</h2></div>
+          <div class="fields"><label>Imię postaci<input data-field="name" maxlength="100" placeholder="Jak Cię zwą, wędrowcze?"></label><label>Klasa<select data-field="className" id="classSelect"></select></label>
+          <label>Rasa<select data-field="race" id="raceSelect"></select></label><label id="subraceField">Podrasa / pochodzenie<select data-field="subrace" id="subraceSelect"></select></label>
+          <label>Ścieżka klasowa<select data-field="path" id="pathSelect"></select></label><label>Rozmiar<select data-field="size"><option value="small">Mały</option><option value="medium">Średni</option><option value="large">Duży</option></select></label>
+          <label>Poziom<input data-field="level" type="number" min="1" max="25" step="1"></label><label id="classChoiceField">Wybór bonusu klasy<select data-field="classChoice"><option value="STA">+2 STA</option><option value="CHA">+2 CHA</option></select></label></div>
+          <p class="muted" id="raceHint"></p>
+          <div class="source-links"><button id="raceRead">Czytaj o rasie ↗</button><button id="classRead">Czytaj o klasie ↗</button><button data-page="15">Tworzenie postaci ↗</button><button id="pathRead">Czytaj o ścieżce ↗</button></div><p id="pathHint" class="muted"></p>
+          <p class="muted" id="classHint"></p>
+        </section>
+        <section class="card"><div class="section-title"><span>02</span><h2>Cechy</h2></div><p class="muted">Rozdaj: <b>14, 16, 18, 18, 20, 20, 22, 22, 24</b>. Bonus rasy i podrasy liczy się automatycznie. Nieedytowalna kolumna „Inne” obok Klasy pokazuje pozostałe automatyczne premie wraz ze źródłami, np. z talentów i Grymuaru. Dwa pola „Inne ±” służą do ręcznych bonusów i kar z opisem źródła. Rozwinięcia Cechy: +5, +10, +15, +20; kolejne koszty: 1, 2, 3, 4 PU. Najedź na nazwę Cechy na sekundę, aby zobaczyć definicję.</p>
+          <details class="muted"><summary>Po co są korekty i „Inne ±”?</summary><p>Zwykle pozostaw wartości na <b>0</b>. Oba pola „Inne” dodają ręczny bonus lub karę do Cechy; obok każdego wpisz źródło efektu. Nie wpisuj ponownie premii naliczanych automatycznie, np. Mocy niebios. Dawna korekta rasy jest zachowana w drugim polu „Inne”.</p><p>Korekta szansy umiejętności zmienia jej szansę, nie rangę ani Cechę. Inne bonusy do UM i korekty statystyk zmieniają wskazany wynik ponad automatykę karty. Są przeznaczone na wyjątki od MG i nieobsługiwane efekty. Pozostają zapisane do ręcznej zmiany — po wygaśnięciu efektu usuń poprawkę. Nie zużywają PU.</p></details>
+          <div class="table-wrap"><table><thead><tr><th>Cecha</th><th>Baza</th><th>Rasa i podrasa</th><th>Klasa</th><th title="Pozostałe automatyczne premie do Cech; kolumna nieedytowalna">Inne<small>automatyczne</small></th><th>Rozwinięcie Cechy</th><th>Ekwipunek ±</th><th>Inne ± / źródło</th><th>Inne ± / źródło</th><th>Razem</th></tr></thead><tbody id="attributes"></tbody></table></div><p id="arrayStatus" role="status"></p><p id="puMessage" role="status" aria-live="polite"></p><p id="migrationNote" class="muted"></p>
+          <p class="muted">Wyniki obliczeń zaokrąglamy w dół po zsumowaniu składników wzoru. Dokładna wartość Pancerza pozostaje widoczna; redukcja obrażeń używa jej części całkowitej.</p>
+        </section>
+        <section class="card"><div class="section-title"><span>03</span><h2>Umiejętności i modyfikatory</h2></div><p class="muted">Rangi i BUM wpisz po sprawdzeniu zasad. BUM odsyła do osobnej tabelki, więc nie zgadujemy jego wartości. Premia Sztuki Magicznej jest wpisywana jako gotowy bonus, nie ranga.</p><div class="fields three">
+          <label>Ranga MBB<input data-field="mbb" type="number" min="0" max="3" step="1"></label><label>Ranga MBS<input data-field="mbs" type="number" min="0" max="3" step="1"></label><label>BUM (wartość z tabelki)<input data-field="bum" type="number" step="any" placeholder="Nie ustalono"></label><label>Bonus Sztuki Magicznej<input data-field="sm" type="number" step="any"></label><label>Inne bonusy do UM<input data-field="umBonus" type="number" step="any"></label><label>Waga ekwipunku (bez zbroi)<input data-field="weight" type="number" min="0" step="any"></label><label>Doświadczenie (na kolejny poziom)<input data-field="xp" type="number" min="0" step="any"></label></div>
+          <details><summary>Dodatkowe bonusy do statystyk (rasa, ścieżka, przedmioty…)</summary><div class="fields three" id="statBonuses"></div><p class="muted">Bonusy dodawane są do wzoru przed końcowym zaokrągleniem. Wpisuj tylko modyfikatory, których karta jeszcze nie uwzględnia.</p></details>
+        </section>
+        <section class="card"><div class="section-title"><span>04</span><h2>Pancerz i wyposażenie ochronne</h2></div><p class="muted">Wybierz rodzaj i rzadkość dla każdego założonego elementu. „Brak elementu” wyłącza jego pancerz oraz bonusy. Efekty tekstowe są notatką; bonusy do Cech wpisuj w pola poniżej. Relikt odpowiada kolumnie „Relikwia” w PDF-ie.</p><button data-page="487">Tabela Wartości Pancerza ↗</button><p id="armorAccessWarning" class="invalid armor-access-warning" role="status" hidden></p><div id="armorPieces"></div><p class="muted">Pancerz sumujemy z ułamkami dla całego zestawu, a dopiero potem zaokrąglamy w dół. Karta ostrzega, gdy rodzaj elementu jest niedostępny dla klasy lub ścieżki (np. pancerz lekki u Szalonego Naukowca), ale nie usuwa ani nie wyłącza przedmiotu automatycznie.</p></section>
+        <section class="card"><div class="section-title"><span>05</span><h2>Przedmioty w dłoniach</h2></div><p class="muted">Pierwsza dłoń jest główna. Broń dwuręczna zajmuje obie dłonie i wyłącza bonusy drugiej, bez usuwania jej zapisu. Rozwiń element, aby go edytować; najedź na nagłówek, aby zobaczyć podgląd.</p><div class="source-links"><button data-page="488">Bronie wręcz ↗</button><button data-page="489">Bronie dystansowe ↗</button></div><div id="handItems"></div><div id="weaponAttacks" class="weapon-attacks"></div><p class="muted">Rangi MBB/MBS wpisz powyżej. Rzadkość jest opisem; dodatkowe bonusy broni wpisuj jawnie. Efekty warunkowe, wymagania pasywów, atak drugą bronią i zdolności ścieżek weryfikuj z MG. Sama druga broń nie zapewnia dodatkowego ataku. Ręczną wagę ekwipunku uzupełnij także o przedmioty trzymane w dłoniach.</p></section>
+        <section class="card"><div class="section-title"><span>06</span><h2>Dziennik bohatera</h2></div><p class="muted">Zapisz umiejętności, zdolności i talenty z rangą, kosztem PU i numerem strony. Zakupy oraz wymagania weryfikujesz z MG.</p><div class="fields"><label>Umiejętności i zdolności<textarea data-field="abilities" rows="7" placeholder="Nazwa · ranga · koszt PU · strona"></textarea></label><label>Ekwipunek i pieniądze<textarea data-field="equipment" rows="7" placeholder="Przedmioty, bonusy i ich waga…"></textarea></label><label>Historia i notatki<textarea data-field="notes" rows="5" placeholder="Sojusznicy, zadania, sekrety…"></textarea></label><div><label>Wydane dowolne PU (poza rozwinięciami Cech)<input data-field="spentPU" type="number" min="0" step="1"></label><label>Wydane dodatkowe PU podstawowe<input data-field="spentBasic" type="number" min="0" step="1"></label><label>Dodatkowe dowolne PU (np. zwroty)<input data-field="extraPU" type="number" step="1"></label><label>Dodatkowe PU podstawowe (np. z klasy)<input data-field="extraBasic" type="number" step="1"></label></div></div><p class="muted">Pule klasowe, rasowe i zwroty nie są naliczane automatycznie — uzupełnij je w dodatkowych PU. Startowe umiejętności znajdziesz pod „Czytaj o klasie”.</p></section>
+      </div>
+      <aside class="summary-column" id="summaryPanel"><section class="card hero-summary"><p class="eyebrow">TWOJA KARTA</p><h2 id="summaryName"></h2><p id="summaryIdentity"></p><div class="resources" id="resources"></div><div id="extraResources" class="resources"></div><button id="addResourceBtn" type="button" class="add-resource-button">+ Dodaj zasób</button>
+        <div class="defenses"><div class="defense-value"><span>Pancerz</span><b id="armorTotal">0</b><small id="armorEffective">Redukcja obrażeń fizycznych i magicznych:</small></div><div class="defense-value"><span>Odporność na Magię</span><b id="resistTotal">0</b><small>Redukcja obrażeń magicznych:</small></div><div class="defense-value" id="shieldDefense"><span>Osłona</span><b id="shieldTotal">0</b><small>Redukcja wszelkich obrażeń przed zastosowaniem Pancerza i Odporności na Magię:</small></div><div class="defense-value" id="protectionDefense"><span>Ochrona</span><b id="protectionTotal">0</b><small>Szansa na trafienie postaci zmniejszona o:</small></div></div>
+        <details><summary>Modyfikatory ochrony i Osłona</summary><label>Dodatkowy Pancerz (poza elementami)<input data-field="armor" type="number" step="any"></label><label>Odporność na Magię<input data-field="resist" type="number" min="0" step="any"></label><label>Bieżąca Osłona<input data-field="shield" type="number" min="0" step="1"></label><label>Ochrona<input data-field="protection" type="number" min="0" max="30" step="1"></label><p class="muted">Dawna ręczna wartość Pancerza jest dodatkowym bonusem. Wyzeruj ją, jeśli zastępujesz ją wpisanymi elementami, aby nie liczyć tej samej zbroi dwa razy.</p></details>
+        <button id="damageBtn" class="damage-button">Przyjmij Obrażenia</button><p id="damageStatus" role="status" aria-live="polite"></p><div id="derived"></div></section>
+      <section class="card"><h2>Rozwój postaci</h2><div id="progression"></div><button data-page="17">Zasady rozwoju ↗</button><p class="muted">Zmiana poziomu nie odejmuje PD i nie wybiera talentów ani bonusów ścieżki. Zrób to po konsultacji z MG.</p></section>
+      </aside>
+    </div>
+  </section>
+  <section id="book" class="tab" hidden><button type="button" data-tab="hero" class="book-return-character">← Wróć do postaci</button><div class="page-heading"><div><p class="eyebrow">BIBLIOTEKA · 572 STRONY</p><h1>Wiedza jest potęgą.</h1><p>Treść z PDF-a bez rozdziału „Zasady podstawowe”. Numery stron pozostają zgodne z oryginałem.</p></div><a class="button" href="../Warcraft%20RPG%2010.1.0.pdf" target="_blank" rel="noopener">Oryginalny PDF ↗</a></div>
+    <div class="book-tools card"><label>Szukaj w całym podręczniku<input id="search" type="search" placeholder="Np. gniew, paladyn, ogłuszenie…"></label><label>Rozdział<select id="chapter"><option value="">Przejdź do rozdziału…</option></select></label><label>Strona<input id="pageInput" type="number" min="1" max="573" value="15"></label><button id="prevPage">←</button><button id="nextPage">→</button></div>
+    <p class="notice">Tekst jest wydobyty automatycznie. Ułamki, tabelki i kolejność kolumn mogą być zniekształcone. Podstawą zasad jest PDF; sprawdź go przy wątpliwościach. Zewnętrzne tabelki nie są dołączone do tej aplikacji.</p>
+    <div class="book-layout"><aside id="searchResults" class="card"><p>Wpisz hasło, aby znaleźć odpowiednie strony.</p></aside><article class="card book-page"><div class="book-page-header"><h2 id="pageTitle"></h2><a id="pdfPage" target="_blank" rel="noopener">Sprawdź tę stronę w PDF ↗</a></div><div id="pageText"></div></article></div>
+  </section>
+  <section id="help" class="tab" hidden>
+    <div class="page-heading"><div><h1>Usiądź wygodnie i graj.</h1></div></div>
+    <article class="card help-content">
+      <h2>Jak uruchomić?</h2><p>Do wczytania strony potrzebujesz połączenia z internetem. Możesz dodać adres do zakładek, aby łatwo wracać do karty.</p><p>Przy pierwszym wejściu uzupełnij postać lub użyj „Import”, jeśli masz jej wcześniejszy eksport. Potem po prostu wracaj pod ten sam adres w tej samej przeglądarce i profilu. Karta nie wymaga własnego konta użytkownika. Hosting strony w Cloudflare <b>nie oznacza przechowywania Twoich postaci w chmurze</b>.</p>
+      <h2>Automatyczny zapis na Twoim urządzeniu</h2>
+      <p><b>Zmiany zapisują się automatycznie w tej przeglądarce na tym urządzeniu.</b> Komunikat w nagłówku potwierdza zapis lub ostrzega o błędzie. Menu „Twoje postacie” służy do przełączania kart przez kliknięcie nazwy. Checkboxy zaznaczają postacie do grupowego powielania lub usuwania; w tym samym menu utworzysz nową postać. Usuwanie wymaga potwierdzenia.</p>
+      <p>Postacie, ich ekwipunek, zasoby, notatki i korekty oraz lokalne preferencje interfejsu są zapisywane w pamięci przeglądarki na Twoim urządzeniu. Aplikacja nie wysyła tych zapisów do Cloudflare ani nie synchronizuje ich przez konto. Zamknięcie karty lub przeglądarki nie usuwa zwykłego zapisu.</p><p><b>Inne urządzenie, inna przeglądarka lub inny profil nie zobaczą tych samych postaci automatycznie.</b> Dane są też przypisane do adresu strony — zmiana domeny lub otwarcie innego adresu wdrożenia może oznaczać osobny zapis. Nie używaj trybu prywatnego do przechowywania postaci i nie czyść danych strony, jeśli nie masz kopii: usunięcie danych przeglądarki może skasować karty.</p>
+      <h2>Opcjonalna kopia zapasowa</h2>
+      <p>Regularnie używaj „Eksport”, aby pobrać plik JSON aktualnie wybranej postaci. Zachowaj go w bezpiecznym miejscu, zwłaszcza przed czyszczeniem danych przeglądarki lub zmianą adresu strony. Gdy zapis lokalny jest blokowany albo brakuje miejsca, również zabezpiecz postać eksportem.</p>
+      <h2>Zmiana komputera, telefonu lub przeglądarki</h2><ol><li>Na dotychczasowym urządzeniu wybierz postać w „Twoje postacie” i kliknij <b>„Eksport”</b>. Jeśli przenosisz kilka postaci, wyeksportuj każdą osobno.</li><li>Przenieś pobrane pliki na nowe urządzenie, np. przez dysk, wiadomość lub wybraną przez siebie chmurę.</li><li>Na nowym urządzeniu otwórz stronę karty, kliknij <b>„Import”</b> i wybierz odpowiedni plik. Powtórz dla pozostałych postaci.</li><li>Od tej chwili zmiany zapisują się lokalnie na nowym urządzeniu. Jeśli później wrócisz do starego, przenieś aktualną wersję ponownie przez eksport i import — kopie nie synchronizują się same.</li></ol><p>Import dodaje nową kopię postaci, nie scala jej automatycznie ze starszą kartą. Sprawdź zaimportowane dane przed usunięciem starej kopii. Preferencje wyglądu, wyszukiwania i ulubionych pozostają lokalne i nie należą do eksportu postaci.</p>
+      <h2>Pierwsza postać</h2><ol>
+        <li>Wybierz rasę, podrasę / pochodzenie (jeżeli występuje) oraz klasę. Sprawdź je przyciskami z odnośnikiem do zasad.</li>
+        <li>Rozmiar uzupełni się automatycznie po zmianie rasy lub podrasy. Możesz go poprawić ręcznie. Dla Nieumarłych, których opis nie podaje rozmiaru, przyjmujemy domyślnie średni — ustal go z MG.</li>
+        <li>Rozdaj dziewięć wartości startowych. Rasa, podrasa i klasa dodają swoje stałe bonusy Cech i rangi umiejętności automatycznie. Nie wpisuj ich drugi raz. Wybór STA lub CHA pokazuje się tylko dla Wojownika, Paladyna i Czarnoksiężnika; Łowca i Łotr mają wybór startowego mistrzostwa.</li>
+        <li>Wybierz ścieżkę z listy zależnej od klasy. W „Bonusach ścieżki” zaznacz dostępne wybory i spełnione warunki; wybierz też talenty. Karta pokazuje, które efekty nalicza automatycznie. Wymagań fabularnych i decyzji MG nie potwierdza za gracza.</li>
+        <li>Rozwinięcia Cech kupujesz w zakładce „Cechy”, a rangi w „Umiejętnościach”. Startowe rangi są bezpłatne. W „Zdolnościach” znajdziesz UM: BUM liczone według klasy i tabeli ze str. 518, premię Sztuki Magicznej, korekty i aktywne przedmioty. Karta przyjmuje +10 UM za rangę SM; to przyjęty przelicznik, nie osobna tabela premii z PDF-a.</li>
+        <li>Wprowadź startowy ekwipunek według opisu klasy. Zakup zdolności, dodanie przedmiotu do plecaka i założenie wyposażenia to różne czynności. Sprawdzaj źródła premii, aby nie wpisywać automatycznego bonusu drugi raz.</li>
+      </ol>
+      <h2>Życie, Energia / Gniew i własne zasoby</h2><p>Nowa postać rozpoczyna z pełnymi podstawowymi zasobami. Pola przed ukośnikiem edytują bieżące punkty, a nie maksimum. Puste lub brakujące bieżące wartości są traktowane jako 0; poprawne zapisane liczby nie są zerowane, a Życie może być ujemne. Samo otwarcie lub import karty nie odnawia zasobów.</p><p>Przy zwiększeniu poziomu bieżące Życie, Energia / Gniew i Kondycja rosną o dodatni przyrost odpowiednich maksimów. Przykład: 7/16 Życia przy wzroście limitu do 20 zmienia się w 11/20, nie w pełne 20/20. To inne działanie niż ręczna korekta maksimum ołówkiem, która nie odnawia punktów.</p><p>„Dodaj zasób” pozwala utworzyć do 30 własnych liczników z nazwą, bieżącą wartością i maksimum. Maksimum może być liczbą lub wzorem z Cech, umiejętności i innych udostępnionych wartości. Wzór przelicza się wraz z kartą. W „Edytuj” zmienisz nazwę i wzór; bieżące punkty wpisujesz ręcznie. Zwiększenie własnego maksimum nie odnawia punktów, a jego obniżenie ogranicza je do nowego limitu. Użycie zdolności nie wydaje automatycznie własnych liczników. Zasoby przechodzą przez zapis, eksport, import i powielanie.</p>
+      <h2>Ołówki, korekty i kolory</h2><p>Mały ołówek przy zasobie lub przy strzałkach parametru w „Twojej karcie” otwiera edycję. Wpisz docelowy wynik; karta zapisze różnicę jako ręczną korektę ponad obliczenia. Przy zasobie zmieniasz <b>maksimum, nie bieżące punkty</b> — podniesienie limitu nie leczy ani nie odnawia zasobu. Przy obrażeniach możesz wpisać np. „2d6 + 3”; karta nie wykonuje rzutu. Osłona pozostaje ręcznie ustawianą bieżącą wartością.</p><p>Ręczne zmiany ołówkiem są niebieskie, a rozpoznane automatyczne premie mogą być zielone. Liczba dostępnych reakcji zachowuje żółty kolor. „Usuń korektę”, jeśli jest dostępne, usuwa poprawkę z ołówka bez kasowania wcześniejszych ręcznych bonusów. Cechy mają dodatkowo dwa pola „Inne ±” ze źródłem, umiejętności — korektę szansy, a UM i Próg Obłędu — własne pola korekt. Nie naliczaj tej samej premii w kilku miejscach.</p><p>Strzałkami ↑/↓ zmieniasz kolejność parametrów Podsumowania. Dostępne reakcje to limit wynikający z konfiguracji postaci i korekt, nie automatycznie pomniejszany licznik użyć.</p>
+      <h2>Co jest automatyczne, a co nie?</h2>
+      <p>Karta liczy stałe Cechy i rangi z rasy, podrasy i klasy, pule PU, zwroty za nakładające się rangi, koszty zakupów i rozpoznane wymagania. Uwzględnia wdrożone bonusy umiejętności, talentów, ścieżek, aktywnego wyposażenia i wybranych zdolności. Panel ścieżki i opisy wskazują rozpoznaną automatykę. Pule PU ograniczone do konkretnych Ksiąg mają osobną obsługę w „Zdolnościach”. Nie oznacza to pełnej automatyzacji wszystkich zasad podręcznika.</p>
+      <p><b>Leczenie i nakładanie Osłon wpisujesz ręcznie.</b> Karta nie rzuca kośćmi, nie rozlicza obron przeciwników ani stanów cudzych postaci. Opis efektu przedmiotu lub notatka nie jest wykonywanym kodem. Warunki fabularne, niewdrożone efekty, składniki i wyjątki uzgadniaj z MG. Wyniki obliczeń są zaokrąglane w dół; Pancerz pozostaje widoczny z ułamkiem, ale redukcja obrażeń korzysta z jego części całkowitej.</p>
+      <h2>Zakładki i menu</h2><ul><li><b>Podsumowanie</b> — dane bohatera, talenty i ścieżka, „Twoja Karta”, zasoby, obrony, ataki, rozwój i notatki.</li><li><b>Cechy</b> — baza, automatyczne premie, rozwinięcia i dwa ręczne pola „Inne ±” ze źródłami.</li><li><b>Umiejętności</b> — trzy grupy umiejętności, rangi, korekty szansy oraz pozostałe wydatki i korekty PU.</li><li><b>Ekwipunek</b> — obciążenie, założone wyposażenie i dłonie, następnie plecak, „Inny ekwipunek” i portfel.</li><li><b>Zdolności</b> — UM, posiadane zdolności, aktywne efekty, upływ czasu, rozwój i uprawnienia oraz katalog.</li><li><b>Podręcznik</b> — wyszukiwanie, wybór strony i odnośniki do PDF-a.</li></ul><p>„Widok kompaktowy” zagęszcza układ bez ukrywania parametrów. Pasek zasobów i szybkich akcji jest dostępny poza Podsumowaniem i Podręcznikiem; prowadzi do istniejących pól i akcji, nie tworzy drugiego zestawu zasobów. Przycisk „Pomoc” z „?” rozwija lub zwija lewe menu z instrukcją.</p><p>Zbroje i przedmioty w dłoniach rozwiniesz kliknięciem nagłówka; podgląd jest dostępny po najechaniu lub uzyskaniu fokusu. Talizman, Peleryna i Inne mają bazowy Pancerz 0. Przedmiot wpisany w taki slot jest od razu założony i jego premie działają. „Zdejmij przedmiot” przenosi go do plecaka i wyłącza premie; „Załóż” przywraca go do slotu z zachowanymi parametrami.</p>
+      <p>Dwuręczne bronie wkładaj do pierwszej dłoni — druga zostaje zablokowana, a jej bonusy przestają działać. Nie usuwamy jej zapisu. Kostur może być trzymany w jednej lub dwóch dłoniach. Parametry znanych broni pochodzą ze str. 488–490, a ataku bez broni i improwizowanego ze str. 8. Dodanie drugiej broni nie daje automatycznie prawa do dodatkowego ataku.</p>
+      <p>Atak podstawowy używa pierwszej aktywnej broni wręcz (lub miotanej w zwarciu), a w razie jej braku — walki bez broni. Obrażenia korzystają z właściwej cechy (np. sztylet z PER). Strzał podstawowy korzysta z posiadanej broni dystansowej lub miotanej; miotane używają MBB, a różdżka otrzymuje UM/5 do trafienia. Kostur automatycznie daje +5 UM. Dodatkowe bonusy wpisz przy przedmiocie. Nie wpisuj ich ponownie w globalnych modyfikatorach.</p>
+      <h2>Rozwinięcie Cechy i PU</h2><p>Przyciskiem + kupujesz kolejne +5 do Cechy, do +20. Koszty kolejnych poziomów to 1, 2, 3 i 4 PU. Przycisk − cofa ostatni zakup tej Cechy i zwraca koszt. Zakup jest blokowany przy braku PU i pojawia się komunikat. Ręczne wydatki PU również nie mogą przekroczyć dostępnej puli. Zmniejszenie poziomu lub puli może ujawnić wcześniejsze przekroczenie budżetu — popraw je przez cofnięcie zakupów lub korektę wydatków.</p>
+      <p>Podstawowe kosztują 1 PU za każdą rangę (rangi 3/4/5 wymagają poziomu 8/12/16). Bitewne kosztują kolejno 1/2/3 PU (ranga 3 wymaga poziomu 8). Zaawansowane kosztują po 2 PU (ranga 3 wymaga poziomu 5). Przy podstawowych osobno wybierasz zwykłe PU lub PU wyłącznie podstawowe. Cofanie zakupu zwraca właściwą pulę; darmowych rang nie można cofnąć.</p>
+      <p>Przy zmianie rasy lub klasy zachowujemy zakupy, ale przeliczamy ich aktywne rangi i koszty po nowych rangach darmowych. Nadmiarowy zakup ponad maksymalną rangę nie pobiera PU, lecz pozostaje zachowany. Zawsze sprawdź budżet po zmianie konfiguracji. Starsze postacie zachowują ręczne wydatki i rangi mistrzostw; komunikat przy Cechach wyjaśnia migrację i możliwe podwójne wpisanie dawnych pul PU.</p>
+      <h2>Doświadczenie i awans</h2><p>„Zmień Doświadczenie” dodaje lub odejmuje PD. Dodatni przyrost jest mnożony przez Współczynnik Doświadczenia i zaokrąglany w dół; ujemny odejmowany jest bez mnożnika. Przycisk awansu sprawdza i odejmuje wymagane PD oraz zwiększa poziom. Ręczna edycja poziomu nie pobiera PD. Awans nie wybiera za gracza talentu ani perka ścieżki.</p>
+      <p>„Przyjmij Obrażenia” przyjmuje po jednym trafieniu każdego rodzaju: fizycznym, magicznym, przebijającym i prawdziwym, w tej kolejności. Najpierw schodzi Osłona. Fizyczne redukuje Pancerz, magiczne suma Pancerza i Odporności na Magię, a przebijające sama Odporność. Prawdziwe omijają obie redukcje. Osobne trafienia wpisuj osobno, nie sumuj ich przed redukcją. Wyjątki zdolności i obrażenia własne rozlicz ręcznie. Zasady: str. 5 i 251.</p>
+      <p>Dla wojownika karta nazywa zasób Gniewem (str. 252); wyjątki ścieżek weryfikuj osobno. Tabela BUM znajduje się na str. 518. Bazowy wzór zasobu ze str. 15 pokazuje maksimum, a nie regenerację.</p>
+      <h2>Zdolności i rzucanie</h2><p>Posiadane zdolności są na początku zakładki, z podziałem na Bierne, Aktywne, Glify i Wzmocnienia. Możesz wyszukiwać posiadane zdolności, oznaczać je gwiazdką i filtrować ulubione. Katalog z filtrami Księgi, Kręgu, typu i czasu pozostaje poniżej. Opisy pokazują źródła oraz rozpoznane parametry; koszty zakupów sprawdzaj przy przyciskach, bo zależą od rodzaju zdolności.</p><p>Zakupy pobierają PU z odpowiedniej puli i można je cofnąć. Rozpoznane darmowe zdolności są przyznawane po spełnieniu wymagań; alternatywy i warunki fabularne wybierasz lub potwierdzasz sam. Panel uprawnień obsługuje dostęp do Ksiąg, a panel ograniczonych pul — zakupy za PU przeznaczone na konkretne Księgi. Utrata dostępu zachowuje zakup jako nieaktywny. Nie wpisuj zakupów drugi raz w ręcznych wydatkach PU.</p><p>Po wykonaniu rzutu wybierz „Rzuć (sukces)” lub „Rzuć (porażka)”. Karta rozlicza wdrożone koszty, limity akcji, odnowienia i efekty. Sukces oznacza udane rzucenie, nie automatyczne rozstrzygnięcie trafienia przeciwnika. Jeśli istotny efekt zależy od trafienia, odpowiedz na pytanie „Czy akcja została zniweczona reakcją?”. Przy trwającym odnowieniu ponowne kliknięcie pozwala potwierdzić wyjątek uzgodniony z MG — nie omija pozostałych wymagań ani kosztów.</p><p>Panel aktywnych i oczekujących efektów pokazuje rozpoznany stan karty. Nie jest pełnym silnikiem wszystkich efektów podręcznika. Wymagane wyniki kości, zgłoszenia ataku i wybory efektów uzupełniaj zgodnie z opisem. Leczenie i Osłony nadal wpisujesz ręcznie.</p>
+      <h2>Upływ czasu, regeneracja i transformacje</h2><p>„Następna tura” oznacza początek kolejnej własnej tury postaci. Rozlicza rozpoznane podtrzymanie, czas działania, odnowienia i regenerację. Jedna tura to 6 sekund, a minuta — 10 tur. Bazowa regeneracja wynosi +1 Energii na turę do maksimum; nie dotyczy Gniewu Wojownika i nie odnawia Życia ani pozostałych podstawowych zasobów. Kontrolka wstrzymania bazowej regeneracji służy do zgłaszania odpowiednich efektów.</p><p>„Koniec walki” kończy walkę i resetuje jej liczniki bez upływu czasu. Osobny przycisk „Upływ czasu” pozwala podać godziny i minuty poza walką: przesuwa rozpoznane liczniki, rozlicza podtrzymanie, regenerację Energii i Kondycję (+1 za minutę), ale nie wykonuje ponownie końca walki ani nie resetuje numeru tury. Wpisuj tylko czas, którego jeszcze nie rozliczono. Krótkie efekty wygasają według swoich zasad; nie każda forma kończy się automatycznie po walce.</p><p>Po wykorzystaniu dziennego limitu rzutów normalne użycie jest zablokowane do zaznaczenia „Odpoczynek - zacznij nowy dzień” i zatwierdzenia w Upływie czasu. Dotyczy limitów na dzień, dobę i 24 godziny. Kliknięcie „Rzuć” przy wyczerpanym limicie pozwala osobno potwierdzić dodatkowy rzut za zgodą MG; każde przekroczenie wymaga ponownego potwierdzenia. Anulowanie niczego nie zużywa. Dodatkowy rzut nadal płaci koszty, zwiększa licznik i nie odnawia limitu. Sukces oraz porażka zużywają użycie. Koniec walki, ponowne wczytanie karty ani samo wpisanie 24 godzin nie odnawiają limitów. Zaznaczenie nowego dnia samo nie leczy ani nie napełnia zasobów. Limity zależne od konkretnego celu i nieobsługiwane efekty pasywne nadal rozliczaj z MG.</p><p>Wdrożone transformacje przełączasz udanym rzuceniem zdolności; ponowny sukces aktywnej formy oznacza powrót, a porażka nie przełącza formy. Wyposażenie pozostaje zapisane, nawet gdy forma wyłącza jego premie. Przy zmianie formy Życie zwiększa się o dodatni przyrost maksimum i jest ograniczane do nowego maksimum. Gwiezdny Pył ma osobny licznik, automatyczne maksimum i rozpoznane przyrosty oraz koszty. Materia międzygwiezdna pozwala wybrać efekt; automatycznie przywracany Punkt Przeznaczenia nie oznacza automatycznego leczenia.</p>
+      <h2>Plecak, wyposażenie i obciążenie</h2><p>„+ Dodaj ekwipunek” otwiera formularz nazwy, rzadkości, efektu i obciążenia. Wybierz typ: <b>Broń, Wyposażenie lub Przedmiot Używalny</b>. Właściwe pola pojawiają się zależnie od typu. Plecak można przeszukiwać po nazwie lub efekcie i filtrować według rodzaju. „Inny ekwipunek” jest osobną notatką — wpisany tam tekst sam nie dodaje przedmiotów, masy ani premii.</p><p>Przedmiot Używalny ma ilość edytowaną wprost lub przyciskami −/+. Podana masa dotyczy jednej sztuki, a obciążenie stosu wynosi masa × ilość. Przy ilości 0 wpis pozostaje w plecaku. Zmniejszenie ilości nie uruchamia efektu mikstury, jedzenia, zwoju ani materiału wybuchowego.</p><p>„Załóż” przenosi broń lub wyposażenie z plecaka do odpowiedniego slotu. Wymiana zajętego miejsca wymaga potwierdzenia i odkłada poprzednie przedmioty do plecaka; broń dwuręczna zwalnia obie dłonie. „Zdejmij przedmiot” odkłada go do plecaka. Parametry, masa, rzadkość, premie i opis są zachowywane. Wyjątek Broni Duszy: wybór nowej usuwa poprzednią Broń Duszy i jej kopie z plecaka; zwykłe zdjęcie pozwala ją później założyć ponownie.</p><p><b>Pancerz w plecaku zwiększa obciążenie, ale noszony pancerz nie.</b> Jego masa pozostaje zapisana i znów jest liczona po zdjęciu. Masa broni i akcesoriów w slotach nadal się liczy. Suma uwzględnia też „Pozostałe obciążenie” — nie wpisuj tam drugi raz masy już zapisanych przedmiotów. Starsze przedmioty bez zapisanej masy mają 0; utraconych dawniej wartości karta nie odtwarza z domysłów. Przekroczenie limitu obciążenia wpływa na obliczane szanse.</p>
+      <h2>Portfel, zakup i dodawanie wyrobów z Ksiąg</h2><p>Portfel znajduje się na dole sekcji plecaka, pod „Inny ekwipunek”. „Modyfikuj ilość pieniędzy” pozwala ustawić, dodać lub odjąć monety. Przelicznik to 1 złota = 100 srebrnych i 1 srebrna = 100 miedzianych. Notatki nie są automatycznie zamieniane w saldo.</p><p>Przycisk „Kup standardowe przedmioty”, obok „+ Dodaj ekwipunek”, otwiera katalog Suplementu Przedmiotów oraz gotowych wyrobów z Ksiąg: mikstur, dań i przypraw, projektów Technologii, zwojów i innych rozpoznanych przedmiotów. Filtruj kategorię / Księgę lub wyszukuj po nazwie i opisie. Wierzchowce i pojazdy są wyłączone z dodawania do plecaka.</p><p>Wybierz „Kup — zapłać z portfela” albo „Dodaj bez opłaty”, np. dla łupu lub własnego wyrobu. Podaj ilość i masę sztuki. Cena gotowego wyrobu nie jest kosztem jego składników: jeśli podręcznik jej nie podaje, uzgodnij ją z MG; brakującą masę również trzeba uzupełnić. Brak danych nie jest automatycznie traktowany jako 0.</p><p>Przy zakupie możesz zmienić cenę bazową, procentowo i kwotowo. Procent jest stosowany przed zmianą kwotową, a cena sztuki zaokrąglana w dół do miedzianej monety. Brak pieniędzy blokuje zakup. Tryb bez opłaty nie zmienia portfela. Mikstury, wyroby kucharskie i materiały wybuchowe otrzymują typ „Przedmiot Używalny” z ilością. Opisy zachowują źródło i stronę, a punktory są wyświetlane jako listy.</p><p>Dodanie wyrobu nie uczy przepisu, nie pobiera PU, składników, Przygotowania ani czasu i nie wykonuje jego efektu. Rozlicz te czynności ręcznie. Technologia zachowuje opis urządzenia — nie oznacza to automatycznego silnika jego ładunków i działania. Zaklinanie istniejącego wyposażenia nie jest osobnym przedmiotem. Usunięcie wpisu z plecaka nie jest sprzedażą i nie zwraca pieniędzy.</p>
+      <h2>Podpowiedzi i opisy</h2><p>Najedź na nazwę Cechy, umiejętności lub zdolności na sekundę, aby zobaczyć opis. Kliknięcie albo Enter / Spacja przypina podpowiedź, również na urządzeniu dotykowym. Przypięty opis zamkniesz przyciskiem lub Escape. Opisy z podręcznika sprawdzaj razem z numerem strony i oryginalnym PDF-em.</p>
+      <h2>Podręcznik i źródła zasad</h2><p>W zakładce „Podręcznik” możesz wyszukiwać tekst i przechodzić do wskazanych stron. Linki do oryginalnego PDF-a pozwalają sprawdzić tabele i układ źródłowy, jeśli plik jest dostępny w danym wdrożeniu. Źródłem zasad jest Warcraft RPG 10.1.0. Korzystaj z materiałów zgodnie z uprawnieniami do ich udostępniania.</p>
+    </article>
+  </section>
+  <footer>WARCRAFT RPG 10.1.0 <span>Nieoficjalny, lokalny pomocnik do prywatnej gry.</span></footer>
+</main>
+<dialog id="damageDialog" aria-labelledby="damageTitle"><form id="damageForm"><h2 id="damageTitle">Przyjmij Obrażenia</h2><p class="muted">Jedno trafienie na każde pole, kolejność: fizyczne → magiczne → przebijające → prawdziwe. Osłona działa przed redukcją. Magiczne redukuje suma Pancerza i Odporności na Magię. Liczby zaokrąglamy w dół.</p><label>Aktualne Życie<input id="damageHP" type="number" step="1" required></label><div class="fields damage-fields"><label>Fizyczne<input id="damagePhysical" type="number" min="0" step="any" value="0" required></label><label>Magiczne<input id="damageMagic" type="number" min="0" step="any" value="0" required></label><label>Przebijające<input id="damagePiercing" type="number" min="0" step="any" value="0" required></label><label>Prawdziwe<input id="damageTrue" type="number" min="0" step="any" value="0" required></label></div><div id="damagePreview" role="status" aria-live="polite"></div><p class="muted">Przebijające pole oznacza obrażenia zdolności podlegające Odporności na Magię (str. 251). Szczególne wyjątki, np. fizyczne przebijające, uwzględnij ręcznie.</p><div class="dialog-actions"><button id="cancelDamage" type="button">Anuluj</button><button id="applyDamage" type="submit" class="damage-button">Odlicz obrażenia</button></div></form></dialog>
+<aside id="itemTooltip" class="item-tooltip" role="tooltip" hidden></aside>
+<dialog id="resourceDialog" aria-labelledby="resourceTitle"><form id="resourceForm">
+  <h2 id="resourceTitle">Dodaj zasób</h2>
+  <label>Nazwa zasobu<input id="resourceName" maxlength="80" required placeholder="Np. Moc Runiczna, Gwiezdny Pył, Determinacja, Lodowe Sople"></label>
+  <div class="fields"><div><div class="resource-maximum-heading"><label for="resourceMaximum">Maksimum</label><button id="resourceFormulaToggle" type="button">Dodaj wzór</button></div><input id="resourceMaximum" type="number" min="0" max="1000000" step="1" value="10" required></div><label>Bieżąca wartość<input id="resourceCurrent" type="number" min="0" max="10" step="1" value="10" required></label></div>
+  <section id="resourceFormulaEditor" hidden><h3>Wzór maksimum</h3><div id="resourceFormulaTokens" aria-label="Składniki wzoru"></div><div class="resource-formula-controls"><label>Liczba<input id="resourceFormulaNumber" type="number" min="-1000000" max="1000000" step="any" value="1"></label><button id="resourceFormulaAddNumber" type="button">Dodaj liczbę</button><label>Wartość<select id="resourceFormulaValue"></select></label><button id="resourceFormulaAddValue" type="button">Dodaj wartość</button></div><div class="resource-formula-operators"><button type="button" data-resource-operator="+">+</button><button type="button" data-resource-operator="-">−</button><button type="button" data-resource-operator="x">×</button><button type="button" data-resource-operator="/">/</button><button type="button" data-resource-operator="(">(</button><button type="button" data-resource-operator=")">)</button><button id="resourceFormulaUndo" type="button">Cofnij</button><button id="resourceFormulaClear" type="button">Wyczyść</button></div><output id="resourceFormulaResult" role="status" aria-live="polite"></output><p class="muted">Kliknij składnik wzoru, aby go usunąć. Najpierw mnożenie i dzielenie, potem dodawanie i odejmowanie; nawiasy zmieniają kolejność. Wynik końcowy zaokrąglamy w dół i ograniczamy do 0–1 000 000. Życie i Energia oznaczają maksimum, a Szaleństwo wartość bieżącą. Zaawansowane: MBB — szansa ataku wręcz, MBS — szansa strzału, SM — UM.</p></section>
+  <p class="muted">Nowy zasób domyślnie zaczyna pełny. Stałe maksimum i bieżącą wartość możesz zmieniać na karcie. Maksimum ze wzoru przelicza się automatycznie; wzór zmienisz przez „Edytuj”. Wzrost maksimum nie odnawia punktów, a spadek ogranicza bieżącą wartość do nowego limitu. „Rzuć” może pobrać rozpoznany koszt własnego zasobu.</p>
+  <div class="dialog-actions"><button id="cancelResource" type="button">Anuluj</button><button type="submit" class="primary">Zapisz zasób</button></div>
+</form></dialog>
+<div id="actionNotice" class="action-notice" role="alert" hidden></div>
+<dialog id="inventoryDialog" aria-labelledby="inventoryTitle"><form id="inventoryForm">
+  <h2 id="inventoryTitle">Dodaj ekwipunek</h2>
+  <div class="fields"><label>Nazwa przedmiotu<input id="bagName" maxlength="200" required></label><label>Typ przedmiotu<select id="bagType" required><option value="equipment">Wyposażenie</option><option value="weapon">Broń</option><option value="consumable">Przedmiot Używalny</option></select></label><label><span id="bagWeightLabel">Obciążenie (j.)</span><input id="bagWeight" type="number" min="0" max="1000000" step="any" required></label><label id="bagQuantityLabel" hidden>Ilość<input id="bagQuantity" type="number" min="0" max="1000000" step="1" value="1" required disabled></label><label>Rzadkość<select id="bagRarity" required></select></label></div>
+  <label>Efekt (dowolny tekst)<textarea id="bagEffects" rows="3" maxlength="10000" placeholder="Opis działania lub brak dodatkowych efektów"></textarea></label>
+  <fieldset id="bagWeaponFields"><legend>Parametry broni</legend><div class="fields"><label>Rodzaj broni<select id="bagWeaponCatalog" required></select></label><label>Chwyt<select id="bagGrip" required><option value="1">Jedna dłoń</option><option value="2">Dwie dłonie</option></select></label><label>Bonus trafienia<input id="bagHit" type="number" step="any" value="0" required></label><label>Bonus obrażeń<input id="bagDamage" type="number" step="any" value="0" required></label><label>Bonus UM<input id="bagUM" type="number" step="any" value="0" required></label></div><p id="bagWeaponEffect" class="muted"></p><fieldset id="bagCustomFields"><legend>Własne parametry obrażeń</legend><div class="fields three"><label>Kostka (0 = bez kostki)<input id="bagDie" type="number" min="0" max="100" step="1" value="6" required></label><label>Cecha obrażeń<select id="bagDamageAttr" required></select></label><label>Dzielnik Cechy<input id="bagDivisor" type="number" min="1" max="100000" step="1" value="20" required></label></div></fieldset></fieldset>
+  <fieldset id="bagEquipmentFields"><legend>Parametry wyposażenia</legend><div class="fields"><label>Miejsce wyposażenia<select id="bagSlot" required></select></label><label id="bagArmorTypeLabel">Rodzaj pancerza<select id="bagArmorType" required></select></label></div><p id="bagAccessoryHint" class="muted">Talizman, Peleryna i Inne nie mają rodzaju pancerza ani wartości bazowej z tabeli.</p></fieldset>
+  <fieldset id="bagBonusFields"><legend>Premie przedmiotu</legend><details id="bagExtraTraits" open><summary>Dodatkowe cechy</summary><div class="fields"><label>Dodatkowy Pancerz<input id="bagArmorBonus" type="number" step="any" value="0" required></label><label>Bonus Odporności na Magię<input id="bagResist" type="number" step="any" value="0" required></label></div>
+  <h3>Bonusy do Cech</h3><div id="bagAttributes" class="armor-attributes"></div></details></fieldset>
+  <p class="muted">To przedmiot w bagażu: dolicza się jego obciążenie. Sam zapis nie zakłada pancerza ani broni i nie aktywuje bonusów do statystyk. Efekt tekstowy jest notatką.</p>
+  <div class="dialog-actions"><button id="cancelInventory" type="button">Anuluj</button><button type="submit" class="primary">Zapisz przedmiot</button></div>
+</form></dialog>
+</body>
+</html>

@@ -1,0 +1,29 @@
+WARCRAFT — KARTA BOHATERA
+
+JAK URUCHOMIĆ KARTĘ?
+Kliknij dwa razy „index.html”. Nie wymaga internetu ani instalacji.
+Używaj tej samej przeglądarki co wcześniej.
+
+CO JEST W TYM FOLDERZE?
+• index.html — Twoja karta postaci; otwieraj ten plik.
+• Warcraft RPG 10.1.0.pdf — oryginalny podręcznik.
+• assets — pliki potrzebne karcie; nie musisz ich otwierać ani edytować.
+• dokumentacja — szczegółowa instrukcja oraz techniczne opisy projektu.
+• Cloudflare-Pages — wcześniej przygotowane wydania do publikacji.
+• narzedzia-pages — narzędzia podglądu, testów i przygotowania publikacji.
+• narzedzia-aktualizacji — narzędzia przyszłych aktualizacji zasad.
+• .tmp — pliki tymczasowe testów.
+• HANDOFF.md i AGENTS.md — wskazówki dla osoby rozwijającej aplikację.
+
+INNE SPOSOBY URUCHAMIANIA
+„TESTUJ LOKALNIE.cmd” — lokalny podgląd przez serwer (wymaga Node.js 22+).
+„ZBUDUJ CLOUDFLARE PAGES.cmd” — przygotowanie paczki na stronę internetową.
+Do zwykłej gry nie trzeba uruchamiać żadnego z tych narzędzi.
+
+WAŻNE: TWOJE POSTACIE
+Postacie zapisują się w przeglądarce, nie w folderze projektu.
+Zrób kopię przyciskiem Eksport, zwłaszcza przed zmianą komputera lub przeglądarki.
+Podgląd lokalny i strona internetowa mają osobne zapisy.
+
+Nie przenoś samego index.html. Przenoś cały folder razem z assets i podręcznikiem.
+Szczegółowa instrukcja: dokumentacja\INSTRUKCJA-SZCZEGOLOWA.txt.
